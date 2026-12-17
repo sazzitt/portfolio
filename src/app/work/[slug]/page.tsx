@@ -6,9 +6,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
 import { DEPLOYED_PROJECTS, getNextProject, getProjectBySlug } from "@/data/projects";
-import { usePageTransition } from "@/components/TransitionContext";
-import Magnetic from "@/components/Magnetic";
-import MagneticButton from "@/components/MagneticButton";
+import { usePageTransition } from "@/components/layout/TransitionContext";
+import Magnetic from "@/components/ui/Magnetic";
+import MagneticButton from "@/components/ui/MagneticButton";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -142,8 +142,8 @@ export default function CaseStudyPage() {
     const cursor = nextCursorRef.current;
     if (!cursor) return;
 
-    const xMove = gsap.quickTo(cursor, "left", { duration: 0.4, ease: "power3" });
-    const yMove = gsap.quickTo(cursor, "top", { duration: 0.4, ease: "power3" });
+    const xMove = gsap.quickTo(cursor, "left", { duration: 0.2, ease: "power3" });
+    const yMove = gsap.quickTo(cursor, "top", { duration: 0.2, ease: "power3" });
 
     const onMove = (e: MouseEvent) => {
       xMove(e.clientX);
@@ -181,7 +181,7 @@ export default function CaseStudyPage() {
           <Magnetic strength={20} strengthText={10}>
             <button
               type="button"
-              onClick={() => navigateWithTransition("/#work", "Work")}
+              onClick={() => navigateWithTransition("/work", "Work")}
               className="relative cursor-pointer"
             >
               <span>Work</span>
@@ -191,7 +191,7 @@ export default function CaseStudyPage() {
           <Magnetic strength={20} strengthText={10}>
             <button
               type="button"
-              onClick={() => navigateWithTransition("/#about", "About")}
+              onClick={() => navigateWithTransition("/about", "About")}
               className="nav-link-dot cursor-pointer"
             >
               About
@@ -200,7 +200,7 @@ export default function CaseStudyPage() {
           <Magnetic strength={20} strengthText={10}>
             <button
               type="button"
-              onClick={() => navigateWithTransition("/#contact", "Contact")}
+              onClick={() => navigateWithTransition("/contact", "Contact")}
               className="nav-link-dot cursor-pointer"
             >
               Contact
@@ -418,15 +418,12 @@ export default function CaseStudyPage() {
       <div ref={nextWrapRef} className="relative bg-[#1C1D20] overflow-hidden">
         <div
           ref={nextCurveRef}
-          className="rounded-div-wrap relative z-20 bg-transparent"
+          className="rounded-div-wrap relative z-20 -mb-px bg-transparent"
           style={{ height: "12vh" }}
         >
           <div
             className="rounded-div bg-white"
-            style={{
-              bottom: "0%",
-              boxShadow: "0px 60px 50px rgba(0, 0, 0, 0.75)",
-            }}
+            style={{ bottom: "0%" }}
           />
         </div>
 
@@ -439,7 +436,7 @@ export default function CaseStudyPage() {
               onClick={() =>
                 navigateWithTransition(`/work/${nextProject.slug}`, nextProject.title)
               }
-              className="group relative flex flex-col items-center text-center cursor-none pt-4 pb-16"
+              className="group relative flex flex-col items-center text-center cursor-pointer pt-4 pb-16"
             >
               <span className="text-xs uppercase tracking-[0.2em] text-white/55 mb-6">
                 Next case
@@ -470,7 +467,7 @@ export default function CaseStudyPage() {
             {/* "All work" Magnetic Pill */}
             <div className="flex justify-center pt-6 pb-20">
               <MagneticButton
-                onClick={() => navigateWithTransition("/#work", "Work")}
+                onClick={() => navigateWithTransition("/work", "Work")}
                 strength={30}
                 strengthText={15}
                 fillColor="#455CE9"

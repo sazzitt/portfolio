@@ -4,24 +4,32 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { usePageTransition } from "./TransitionContext";
-import MagneticButton from "./MagneticButton";
-import Magnetic from "./Magnetic";
+import { usePageTransition } from "@/components/layout/TransitionContext";
+import MagneticButton from "@/components/ui/MagneticButton";
+import Magnetic from "@/components/ui/Magnetic";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const NAV_LINKS = [
-  { label: "Home", href: "/#top", path: "/" },
-  { label: "Work", href: "/#work", path: "/work" },
-  { label: "About", href: "/#about", path: "/about" },
-  { label: "Contact", href: "/#contact", path: "/contact" },
+  { label: "Home", href: "/", path: "/" },
+  { label: "Work", href: "/work", path: "/work" },
+  { label: "About", href: "/about", path: "/about" },
+  { label: "Contact", href: "/contact", path: "/contact" },
 ];
 
 const SOCIALS = [
-  { label: "GitHub", href: "https://github.com/sazzitt" },
-  { label: "BriefReady", href: "https://brief-ready-blush.vercel.app" },
-  { label: "SkillMate", href: "https://skill-mate-seven.vercel.app" },
-  { label: "PaisaPlot", href: "https://paisa-plot.vercel.app" },
+  { label: "Certificates", href: "/certificates", internal: true },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/sazzitt?hvrq=MXQyNXNkMmFrejNzcQ==",
+    internal: false,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/sajit-thakur-46a229385/",
+    internal: false,
+  },
+  { label: "GitHub", href: "https://github.com/sazzitt/", internal: false },
 ];
 
 export default function FloatingNav() {
@@ -203,7 +211,13 @@ export default function FloatingNav() {
               const isActive =
                 link.label === "Home"
                   ? pathname === "/"
-                  : link.label === "Work" && pathname.startsWith("/work");
+                  : link.label === "Work"
+                  ? pathname.startsWith("/work")
+                  : link.label === "About"
+                  ? pathname === "/about"
+                  : link.label === "Contact"
+                  ? pathname === "/contact"
+                  : false;
 
               return (
                 <div key={link.label} data-drawer-link>
@@ -218,6 +232,8 @@ export default function FloatingNav() {
                           document
                             .getElementById(targetId)
                             ?.scrollIntoView({ behavior: "smooth" });
+                        } else if (pathname === "/" && link.href === "/") {
+                          window.scrollTo({ top: 0, behavior: "smooth" });
                         } else {
                           navigateWithTransition(link.href, link.label);
                         }
@@ -243,19 +259,32 @@ export default function FloatingNav() {
         {/* Drawer Socials */}
         <div>
           <p className="text-[11px] uppercase tracking-[0.2em] text-white/45 mb-4">
-            Socials &amp; Live Apps
+            Socials
           </p>
           <div className="flex flex-wrap gap-6 text-sm">
             {SOCIALS.map((social) => (
               <Magnetic key={social.label} strength={18} strengthText={10}>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="nav-link-dot text-white hover:text-white/80"
-                >
-                  {social.label}
-                </a>
+                {social.internal ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsOpen(false);
+                      navigateWithTransition(social.href, social.label);
+                    }}
+                    className="nav-link-dot text-white hover:text-white/80 cursor-pointer"
+                  >
+                    {social.label}
+                  </button>
+                ) : (
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="nav-link-dot text-white hover:text-white/80"
+                  >
+                    {social.label}
+                  </a>
+                )}
               </Magnetic>
             ))}
           </div>

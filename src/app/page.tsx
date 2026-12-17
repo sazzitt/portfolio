@@ -1,9 +1,9 @@
 "use client";
 
-import HeroSection from "@/components/HeroSection";
-import AboutSection from "@/components/AboutSection";
-import WorkSection from "@/components/WorkSection";
-import FooterSection from "@/components/FooterSection";
+import HeroSection from "@/components/sections/HeroSection";
+import AboutSection from "@/components/sections/AboutSection";
+import WorkSection from "@/components/sections/WorkSection";
+import FooterSection from "@/components/layout/FooterSection";
 
 export default function Home() {
   return (

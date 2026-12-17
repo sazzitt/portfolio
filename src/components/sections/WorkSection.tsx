@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { DEPLOYED_PROJECTS } from "@/data/projects";
-import { usePageTransition } from "./TransitionContext";
-import MagneticButton from "./MagneticButton";
+import { usePageTransition } from "@/components/layout/TransitionContext";
+import MagneticButton from "@/components/ui/MagneticButton";
 
 export default function WorkSection() {
   const { navigateWithTransition } = usePageTransition();
@@ -41,20 +41,20 @@ export default function WorkSection() {
     });
 
     const xMoveCursor = gsap.quickTo(cursor, "left", {
-      duration: 0.45,
+      duration: 0.22,
       ease: "power3",
     });
     const yMoveCursor = gsap.quickTo(cursor, "top", {
-      duration: 0.45,
+      duration: 0.22,
       ease: "power3",
     });
 
     const xMoveLabel = gsap.quickTo(cursorLabel, "left", {
-      duration: 0.36,
+      duration: 0.18,
       ease: "power3",
     });
     const yMoveLabel = gsap.quickTo(cursorLabel, "top", {
-      duration: 0.36,
+      duration: 0.18,
       ease: "power3",
     });
 
@@ -150,7 +150,7 @@ export default function WorkSection() {
                 }}
                 data-work-index={idx}
                 onMouseEnter={() => setModalState({ active: true, index: idx })}
-                className="group flex items-center justify-between py-14 px-8 transition-opacity duration-300 hover:opacity-35 cursor-none"
+                className="group flex items-center justify-between py-14 px-8 transition-opacity duration-300 hover:opacity-35 cursor-pointer"
               >
                 <h3 className="text-5xl xl:text-[4.25rem] font-normal tracking-tight transition-transform duration-500 ease-[cubic-bezier(0.7,0,0.3,1)] group-hover:-translate-x-4">
                   {project.title}
@@ -199,9 +199,7 @@ export default function WorkSection() {
         {/* Centered "More work" Magnetic Pill Button with Count */}
         <div className="mt-20 md:mt-24 flex justify-center">
           <MagneticButton
-            href="https://github.com/sazzitt?tab=repositories"
-            target="_blank"
-            rel="noreferrer"
+            onClick={() => navigateWithTransition("/work", "Work")}
             strength={30}
             strengthText={15}
             fillColor="#455CE9"

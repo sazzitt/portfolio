@@ -2,7 +2,7 @@
 
 import React, { useRef, useEffect } from "react";
 import gsap from "gsap";
-import Magnetic from "./Magnetic";
+import Magnetic from "@/components/ui/Magnetic";
 
 interface MagneticButtonProps {
   children: React.ReactNode;

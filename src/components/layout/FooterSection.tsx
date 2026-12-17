@@ -4,12 +4,29 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDownLeft } from "lucide-react";
-import Magnetic from "./Magnetic";
-import MagneticButton from "./MagneticButton";
+import { usePageTransition } from "@/components/layout/TransitionContext";
+import Magnetic from "@/components/ui/Magnetic";
+import MagneticButton from "@/components/ui/MagneticButton";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const FOOTER_SOCIALS = [
+  { label: "Certificates", href: "/certificates", internal: true },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/sazzitt?hvrq=MXQyNXNkMmFrejNzcQ==",
+    internal: false,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/sajit-thakur-46a229385/",
+    internal: false,
+  },
+  { label: "GitHub", href: "https://github.com/sazzitt/", internal: false },
+];
+
 export default function FooterSection() {
+  const { navigateWithTransition } = usePageTransition();
   const wrapRef = useRef<HTMLDivElement>(null);
   const curveRef = useRef<HTMLDivElement>(null);
   const footerInnerRef = useRef<HTMLElement>(null);
@@ -37,7 +54,6 @@ export default function FooterSection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Convex white-to-dark curved transition (matches Dennis Snellenberg video)
       if (curveRef.current && wrapRef.current) {
         gsap.fromTo(
           curveRef.current,
@@ -55,7 +71,6 @@ export default function FooterSection() {
         );
       }
 
-      // Footer rises smoothly from underneath the curved white edge
       if (footerInnerRef.current && wrapRef.current) {
         gsap.fromTo(
           footerInnerRef.current,
@@ -73,7 +88,6 @@ export default function FooterSection() {
         );
       }
 
-      // Arrow subtle scrub rotation
       if (arrowRef.current && wrapRef.current) {
         gsap.fromTo(
           arrowRef.current,
@@ -91,7 +105,6 @@ export default function FooterSection() {
         );
       }
 
-      // "Get in touch" circular CTA glides right on scroll (from video)
       if (ctaRef.current && wrapRef.current) {
         gsap.fromTo(
           ctaRef.current,
@@ -118,16 +131,10 @@ export default function FooterSection() {
       {/* Convex White Curved Edge overlapping top of dark footer */}
       <div
         ref={curveRef}
-        className="rounded-div-wrap relative z-20 bg-transparent"
+        className="rounded-div-wrap relative z-20 -mb-px bg-transparent"
         style={{ height: "12vh" }}
       >
-        <div
-          className="rounded-div bg-white"
-          style={{
-            bottom: "0%",
-            boxShadow: "0px 60px 50px rgba(0, 0, 0, 0.75)",
-          }}
-        />
+        <div className="rounded-div bg-white" style={{ bottom: "0%" }} />
       </div>
 
       {/* Dark Footer */}
@@ -143,7 +150,7 @@ export default function FooterSection() {
               <span className="inline-flex items-center gap-4 md:gap-6">
                 <span className="inline-block h-14 w-14 sm:h-16 sm:w-16 md:h-20 md:w-20 rounded-full overflow-hidden border border-white/15 shrink-0">
                   <img
-                    src="/hero-portrait.jpg"
+                    src="/images/hero-portrait.jpg"
                     alt="Thakur Sajit Sanjay"
                     className="h-full w-full object-cover object-top"
                   />
@@ -168,9 +175,7 @@ export default function FooterSection() {
               className="absolute right-6 md:right-20 top-0 -translate-y-1/2 will-change-transform"
             >
               <MagneticButton
-                href="https://github.com/sazzitt"
-                target="_blank"
-                rel="noreferrer"
+                onClick={() => navigateWithTransition("/contact", "Contact")}
                 strength={65}
                 strengthText={30}
                 fillColor="#334BD3"
@@ -181,30 +186,26 @@ export default function FooterSection() {
             </div>
           </div>
 
-          {/* Contact & Deployed Work Pills */}
+          {/* Email & Phone Contact Pills */}
           <div className="flex flex-wrap gap-4 pb-20 md:pb-28 pt-6">
             <MagneticButton
-              href="https://github.com/sazzitt"
-              target="_blank"
-              rel="noreferrer"
+              href="mailto:thakursajit482@gmail.com"
               strength={25}
               strengthText={12}
               fillColor="#455CE9"
               className="rounded-full border border-white/25 px-7 py-4 text-sm md:text-base font-normal text-white hover:border-transparent"
             >
-              github.com/sazzitt
+              thakursajit482@gmail.com
             </MagneticButton>
 
             <MagneticButton
-              href="https://brief-ready-blush.vercel.app"
-              target="_blank"
-              rel="noreferrer"
+              href="tel:+919372537903"
               strength={25}
               strengthText={12}
               fillColor="#455CE9"
               className="rounded-full border border-white/25 px-7 py-4 text-sm md:text-base font-normal text-white hover:border-transparent"
             >
-              brief-ready-blush.vercel.app
+              +91 9372537903
             </MagneticButton>
           </div>
 
@@ -229,49 +230,33 @@ export default function FooterSection() {
 
             <div>
               <span className="block text-[10px] uppercase tracking-[0.18em] text-white/45 mb-2">
-                Live Apps &amp; Code
+                Socials
               </span>
               <div className="flex flex-wrap items-center gap-6">
-                <Magnetic strength={18} strengthText={10}>
-                  <a
-                    href="https://github.com/sazzitt"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="nav-link-dot text-white hover:text-white/80"
-                  >
-                    GitHub
-                  </a>
-                </Magnetic>
-                <Magnetic strength={18} strengthText={10}>
-                  <a
-                    href="https://brief-ready-blush.vercel.app"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="nav-link-dot text-white hover:text-white/80"
-                  >
-                    BriefReady
-                  </a>
-                </Magnetic>
-                <Magnetic strength={18} strengthText={10}>
-                  <a
-                    href="https://skill-mate-seven.vercel.app"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="nav-link-dot text-white hover:text-white/80"
-                  >
-                    SkillMate
-                  </a>
-                </Magnetic>
-                <Magnetic strength={18} strengthText={10}>
-                  <a
-                    href="https://paisa-plot.vercel.app"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="nav-link-dot text-white hover:text-white/80"
-                  >
-                    PaisaPlot
-                  </a>
-                </Magnetic>
+                {FOOTER_SOCIALS.map((social) => (
+                  <Magnetic key={social.label} strength={18} strengthText={10}>
+                    {social.internal ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          navigateWithTransition(social.href, social.label)
+                        }
+                        className="nav-link-dot text-white hover:text-white/80 cursor-pointer"
+                      >
+                        {social.label}
+                      </button>
+                    ) : (
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="nav-link-dot text-white hover:text-white/80"
+                      >
+                        {social.label}
+                      </a>
+                    )}
+                  </Magnetic>
+                ))}
               </div>
             </div>
           </div>

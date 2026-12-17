@@ -8,6 +8,7 @@ export interface Project {
   year: string;
   location: string;
   stack: string[];
+  filterTags: ("ai" | "dev")[];
   description: string;
   challenge: string;
   solution: string;
@@ -32,6 +33,7 @@ export const DEPLOYED_PROJECTS: Project[] = [
     year: "2026",
     location: "India",
     stack: ["Python", "LLMs", "Requirement AI", "Vercel"],
+    filterTags: ["ai", "dev"],
     description:
       "AI-powered platform that transforms unstructured client requests into structured project briefs with requirement classification, deliverables checklists, and clarification questions.",
     challenge:
@@ -70,6 +72,7 @@ export const DEPLOYED_PROJECTS: Project[] = [
     year: "2026",
     location: "India",
     stack: ["TypeScript", "Next.js", "Peer Exchange", "Vercel"],
+    filterTags: ["dev"],
     description:
       "A cross-college student platform to discover nearby peers, exchange skills, offer services, and collaborate on real projects.",
     challenge:
@@ -108,6 +111,7 @@ export const DEPLOYED_PROJECTS: Project[] = [
     year: "2026",
     location: "India",
     stack: ["TypeScript", "Forecasting", "Risk Engine", "Vercel"],
+    filterTags: ["ai", "dev"],
     description:
       "An interactive personal finance simulator that helps users manage a ₹10,000 budget over 30 days, simulate spending decisions, track savings goals, forecast balances, and understand financial risk.",
     challenge:

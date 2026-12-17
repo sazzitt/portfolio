@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
-import { TransitionProvider } from "@/components/TransitionContext";
-import Preloader from "@/components/Preloader";
-import FloatingNav from "@/components/FloatingNav";
+import SmoothScroll from "@/components/layout/SmoothScroll";
+import { TransitionProvider } from "@/components/layout/TransitionContext";
+import Preloader from "@/components/layout/Preloader";
+import FloatingNav from "@/components/layout/FloatingNav";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],

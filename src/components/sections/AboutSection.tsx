@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import MagneticButton from "./MagneticButton";
+import { usePageTransition } from "@/components/layout/TransitionContext";
+import MagneticButton from "@/components/ui/MagneticButton";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,6 +14,7 @@ const STATEMENT_WORDS =
   );
 
 export default function AboutSection() {
+  const { navigateWithTransition } = usePageTransition();
   const sectionRef = useRef<HTMLElement>(null);
   const wordsRef = useRef<HTMLHeadingElement>(null);
   const paraRef = useRef<HTMLParagraphElement>(null);
@@ -107,9 +109,7 @@ export default function AboutSection() {
 
           <div ref={ctaWrapRef} className="md:pt-4">
             <MagneticButton
-              href="https://github.com/sazzitt"
-              target="_blank"
-              rel="noreferrer"
+              onClick={() => navigateWithTransition("/about", "About")}
               strength={85}
               strengthText={42}
               fillColor="#455CE9"

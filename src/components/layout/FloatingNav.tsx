@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -32,7 +32,7 @@ const SOCIALS = [
   { label: "GitHub", href: "https://github.com/sazzitt/", internal: false },
 ];
 
-export default function FloatingNav() {
+function FloatingNavInner() {
   const pathname = usePathname();
   const { navigateWithTransition } = usePageTransition();
   const [scrolled, setScrolled] = useState(false);
@@ -291,5 +291,13 @@ export default function FloatingNav() {
         </div>
       </aside>
     </>
+  );
+}
+
+export default function FloatingNav() {
+  return (
+    <Suspense fallback={null}>
+      <FloatingNavInner />
+    </Suspense>
   );
 }

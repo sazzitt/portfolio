@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { Suspense, useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,7 +12,7 @@ import MagneticButton from "@/components/ui/MagneticButton";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function CaseStudyPage() {
+function CaseStudyContent() {
   const params = useParams<{ slug: string }>();
   const { navigateWithTransition } = usePageTransition();
 
@@ -541,5 +541,19 @@ export default function CaseStudyPage() {
         Next case
       </div>
     </main>
+  );
+}
+
+function CaseStudyFallback() {
+  return (
+    <main className="min-h-screen w-full bg-[#1C1D20] text-white" aria-busy="true" />
+  );
+}
+
+export default function CaseStudyPage() {
+  return (
+    <Suspense fallback={<CaseStudyFallback />}>
+      <CaseStudyContent />
+    </Suspense>
   );
 }

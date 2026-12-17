@@ -426,7 +426,9 @@ export default function WorkPage() {
                     >
                       <img
                         src={project.image}
-                        alt={project.title}
+                        alt={`${project.title} — ${project.category} web project by Sajit Thakur`}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-auto rounded-[2px] shadow-lg object-cover"
                       />
                     </div>
@@ -466,7 +468,9 @@ export default function WorkPage() {
                   >
                     <img
                       src={project.image}
-                      alt={project.title}
+                      alt={`${project.title} — ${project.category} interface by Sajit Thakur`}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-auto rounded-[2px] shadow-xl object-cover transition-transform duration-500 ease-[cubic-bezier(0.7,0,0.3,1)] group-hover:scale-[1.03]"
                     />
                   </div>

@@ -117,7 +117,9 @@ function CertificateCard({
           <div className="relative rounded-[3px] bg-white p-1.5 sm:p-2 shadow-[0_24px_50px_-14px_rgba(0,0,0,0.28)] ring-1 ring-black/[0.07] transition-transform duration-500 ease-[cubic-bezier(0.7,0,0.3,1)] group-hover:scale-[1.035]">
             <img
               src={cert.image}
-              alt={cert.title}
+              alt={`${cert.title} certificate awarded by ${cert.issuer} to Sajit Thakur`}
+              loading="lazy"
+              decoding="async"
               className="max-h-[210px] sm:max-h-[245px] md:max-h-[250px] w-auto object-contain rounded-[2px] block"
             />
           </div>

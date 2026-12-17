@@ -255,7 +255,8 @@ export default function AboutPage() {
               <img
                 ref={photo1Ref}
                 src="/images/about-2.jpg"
-                alt="Thakur Sajit Sanjay outdoors"
+                alt="Sajit Thakur — Computer Science Engineering Student and AI/ML developer outdoors"
+                decoding="async"
                 className="h-[114%] w-full object-cover object-center -mt-[7%] will-change-transform"
               />
             </div>
@@ -328,7 +329,9 @@ export default function AboutPage() {
               <img
                 ref={photo2Ref}
                 src="/images/about-1.jpg"
-                alt="Thakur Sajit Sanjay portrait"
+                alt="Sajit Thakur — AI/ML & Software Engineering developer portrait"
+                loading="lazy"
+                decoding="async"
                 className="h-[114%] w-full object-cover object-top -mt-[7%] will-change-transform"
               />
             </div>

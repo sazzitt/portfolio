@@ -129,9 +129,9 @@ export default function WorkSection() {
     >
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
-        <p className="text-[11px] uppercase tracking-[0.2em] text-[#1C1D20]/50 font-medium mb-8">
+        <h2 className="text-[11px] uppercase tracking-[0.2em] text-[#1C1D20]/50 font-medium mb-8">
           Recent Work
-        </p>
+        </h2>
 
         {/* Desktop Interactive List */}
         <div
@@ -182,7 +182,9 @@ export default function WorkSection() {
               >
                 <img
                   src={project.image}
-                  alt={project.title}
+                  alt={`${project.title} — ${project.category} project by Sajit Thakur`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto rounded-sm shadow-lg object-cover"
                 />
               </div>
@@ -230,7 +232,9 @@ export default function WorkSection() {
               <div className="w-full overflow-hidden rounded-[2px] shadow-xl bg-white">
                 <img
                   src={project.image}
-                  alt={project.title}
+                  alt={`${project.title} — ${project.category} interface preview`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto block object-cover"
                 />
               </div>

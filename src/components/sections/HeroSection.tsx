@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDownRight } from "lucide-react";
@@ -140,7 +141,9 @@ export default function HeroSection() {
         <img
           ref={portraitRef}
           src="/images/hero-portrait.jpg"
-          alt="Thakur Sajit Sanjay"
+          alt="Sajit Thakur — Computer Science Engineering Student and AI/ML Developer portrait"
+          fetchPriority="high"
+          decoding="async"
           className="h-[108%] w-full object-cover object-top select-none will-change-transform"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/10" />
@@ -166,9 +169,9 @@ export default function HeroSection() {
           </a>
         </Magnetic>
 
-        <nav className="flex items-center gap-7 md:gap-10 text-sm md:text-[17px] font-normal">
+        <nav aria-label="Primary navigation" className="flex items-center gap-7 md:gap-10 text-sm md:text-[17px] font-normal">
           <Magnetic strength={20} strengthText={10}>
-            <a
+            <Link
               href="/work"
               onClick={(e) => {
                 e.preventDefault();
@@ -177,10 +180,10 @@ export default function HeroSection() {
               className="nav-link-dot"
             >
               Work
-            </a>
+            </Link>
           </Magnetic>
           <Magnetic strength={20} strengthText={10}>
-            <a
+            <Link
               href="/about"
               onClick={(e) => {
                 e.preventDefault();
@@ -189,10 +192,10 @@ export default function HeroSection() {
               className="nav-link-dot"
             >
               About
-            </a>
+            </Link>
           </Magnetic>
           <Magnetic strength={20} strengthText={10}>
-            <a
+            <Link
               href="/contact"
               onClick={(e) => {
                 e.preventDefault();
@@ -201,7 +204,7 @@ export default function HeroSection() {
               className="nav-link-dot"
             >
               Contact
-            </a>
+            </Link>
           </Magnetic>
         </nav>
       </div>
@@ -263,12 +266,12 @@ export default function HeroSection() {
           <h1 className="text-[15vw] md:text-[12.2vw] font-normal leading-[0.95] tracking-[-0.03em] pr-12">
             Thakur Sajit Sanjay —
           </h1>
-          <h1
+          <span
             aria-hidden="true"
             className="text-[15vw] md:text-[12.2vw] font-normal leading-[0.95] tracking-[-0.03em] pr-12"
           >
             Thakur Sajit Sanjay —
-          </h1>
+          </span>
         </div>
       </div>
     </header>

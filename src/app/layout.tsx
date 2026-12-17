@@ -5,17 +5,78 @@ import SmoothScroll from "@/components/layout/SmoothScroll";
 import { TransitionProvider } from "@/components/layout/TransitionContext";
 import Preloader from "@/components/layout/Preloader";
 import FloatingNav from "@/components/layout/FloatingNav";
+import { AUTHOR_FULL_NAME, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
   variable: "--font-jakarta",
 });
 
 export const metadata: Metadata = {
-  title: "Thakur Sajit Sanjay — AI Engineer",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Sajit Thakur — Portfolio | AI/ML & Software Developer",
+    template: "%s | Sajit Thakur",
+  },
   description:
-    "AI Engineer building intelligent systems, LLM products, and full-stack web applications.",
+    "Portfolio of Sajit Thakur (Thakur Sajit Sanjay) — Computer Science Engineering Student and AI/ML & Software Development Enthusiast building intelligent AI systems and Next.js web applications.",
+  applicationName: `${SITE_NAME} Portfolio`,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: AUTHOR_FULL_NAME,
+  publisher: SITE_NAME,
+  keywords: [
+    "Sajit Thakur",
+    "Sajit Thakur Portfolio",
+    "Sajit Portfolio",
+    "Sajit Developer",
+    "Sajit AI ML Developer",
+    "Sajit Thakur GitHub",
+    "Thakur Sajit Sanjay",
+    "Computer Science Engineering Student",
+    "AI/ML Projects",
+    "Software Development Projects",
+    "Web Development",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: SITE_URL,
+    siteName: `${SITE_NAME} Portfolio`,
+    title: "Sajit Thakur — Portfolio | AI/ML & Software Developer",
+    description:
+      "Computer Science Engineering Student and AI/ML & Software Development Enthusiast building BriefReady, SkillMate, and PaisaPlot.",
+    images: [
+      {
+        url: "/images/hero-portrait.jpg",
+        width: 1024,
+        height: 576,
+        alt: "Sajit Thakur — Computer Science Engineering Student & AI/ML Developer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sajit Thakur — Portfolio | AI/ML & Software Developer",
+    description:
+      "Computer Science Engineering Student and AI/ML & Software Development Enthusiast building AI systems and modern web apps.",
+    images: ["/images/hero-portrait.jpg"],
+  },
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export default function RootLayout({

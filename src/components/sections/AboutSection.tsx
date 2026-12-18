@@ -8,16 +8,46 @@ import MagneticButton from "@/components/ui/MagneticButton";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const STATEMENT_WORDS =
-  "Hi, I'm Sajit Thakur — a BE Computer Engineering (AI & ML) student building practical AI products and modern web software.".split(
-    " "
-  );
+interface IntroToken {
+  text: string;
+  emphasis?: "name" | "serif-accent";
+}
+
+const INTRO_TOKENS: IntroToken[] = [
+  { text: "Hi," },
+  { text: "I'm" },
+  { text: "Sajit", emphasis: "name" },
+  { text: "Thakur", emphasis: "name" },
+  { text: "—" },
+  { text: "building" },
+  { text: "practical" },
+  { text: "AI", emphasis: "serif-accent" },
+  { text: "products", emphasis: "serif-accent" },
+  { text: "and" },
+  { text: "modern", emphasis: "serif-accent" },
+  { text: "web", emphasis: "serif-accent" },
+  { text: "software", emphasis: "serif-accent" },
+  { text: "from" },
+  { text: "India." },
+];
+
+const VERIFIED_STACK = [
+  "Python",
+  "TypeScript",
+  "Next.js",
+  "React",
+  "Tailwind CSS",
+  "LLM Pipelines",
+  "GSAP",
+  "Vercel",
+];
 
 export default function AboutSection() {
   const { navigateWithTransition } = usePageTransition();
   const sectionRef = useRef<HTMLElement>(null);
   const wordsRef = useRef<HTMLHeadingElement>(null);
   const paraRef = useRef<HTMLParagraphElement>(null);
+  const stackRef = useRef<HTMLDivElement>(null);
   const ctaWrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -58,6 +88,24 @@ export default function AboutSection() {
         );
       }
 
+      if (stackRef.current) {
+        gsap.fromTo(
+          stackRef.current,
+          { opacity: 0, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1.0,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: stackRef.current,
+              start: "top 88%",
+              once: true,
+            },
+          }
+        );
+      }
+
       if (ctaWrapRef.current && sectionRef.current) {
         gsap.to(ctaWrapRef.current, {
           y: -45,
@@ -82,29 +130,62 @@ export default function AboutSection() {
       className="bg-white text-[#1C1D20] px-6 py-24 md:px-24 md:py-40"
     >
       <div className="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-start">
-        {/* Left Word-by-Word Masked Statement */}
+        {/* Left Editorial Statement + Restrained Tech Stack Row */}
         <div className="md:col-span-8">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-[#1C1D20]/45 font-medium mb-5">
+            BE Computer Engineering (AI &amp; ML) · Introduction
+          </p>
+
           <h2
             ref={wordsRef}
-            className="text-3xl sm:text-4xl md:text-[2.85rem] font-normal leading-[1.22] tracking-tight"
+            className="text-[1.95rem] sm:text-4xl md:text-[2.9rem] font-normal leading-[1.22] tracking-[-0.02em] text-[#1C1D20]"
           >
-            {STATEMENT_WORDS.map((word, idx) => (
-              <span key={idx} className="span-line mr-[0.26em]">
-                <span className="span-line-inner">{word}</span>
+            {INTRO_TOKENS.map((token, idx) => (
+              <span
+                key={idx}
+                className={`span-line mr-[0.26em] ${
+                  token.emphasis === "serif-accent"
+                    ? "font-serif italic font-normal text-[#455CE9] px-[0.05em] -mx-[0.05em]"
+                    : token.emphasis === "name"
+                      ? "font-medium text-[#1C1D20]"
+                      : ""
+                }`}
+              >
+                <span className="span-line-inner">{token.text}</span>
               </span>
             ))}
           </h2>
+
+          {/* Restrained Horizontal Verified Technology Stack Row */}
+          <div
+            ref={stackRef}
+            className="mt-10 pt-6 border-t border-[#1C1D20]/12"
+          >
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[#1C1D20]/45 font-medium mb-3.5">
+              Core Stack
+            </p>
+            <ul className="flex flex-wrap items-center gap-2.5">
+              {VERIFIED_STACK.map((tech) => (
+                <li
+                  key={tech}
+                  className="rounded-full border border-[#1C1D20]/15 bg-white px-3.5 py-1 text-xs md:text-[13px] font-normal text-[#1C1D20]/80"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        {/* Right Paragraph + Parallax Magnetic Circular Button */}
-        <div className="md:col-span-4 flex flex-col justify-between gap-12">
+        {/* Right Supporting Paragraph + Protected Parallax Magnetic Circular Button */}
+        <div className="md:col-span-4 flex flex-col justify-between gap-12 md:pt-8">
           <p
             ref={paraRef}
-            className="text-base md:text-[1.05rem] text-[#1C1D20]/75 leading-relaxed"
+            className="text-base md:text-[1.06rem] text-[#1C1D20]/75 leading-[1.68]"
           >
-            As an aspiring AI Engineer and Software Developer, I enjoy combining
-            AI/ML workflows, clean backend logic, and TypeScript/Next.js
-            engineering to build software that solves real problems cleanly.
+            I&apos;m a BE Computer Engineering (AI &amp; ML) student focused on
+            AI/ML systems and full-stack software engineering—turning complex
+            ideas into clean, dependable products.
           </p>
 
           <div ref={ctaWrapRef} className="md:pt-4">

@@ -7,7 +7,8 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://www.sajit.xyz";
 export const SITE_NAME = "Sajit Thakur";
 export const AUTHOR_FULL_NAME = "Thakur Sajit Sanjay";
-export const AUTHOR_ROLE = "Computer Science Engineering Student & AI/ML Software Developer";
+export const AUTHOR_ROLE =
+  "BE Computer Engineering (AI & ML) Student & Aspiring AI Engineer";
 
 export const SOCIAL_LINKS = {
   github: "https://github.com/sazzitt",

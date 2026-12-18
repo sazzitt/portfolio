@@ -9,7 +9,7 @@ import MagneticButton from "@/components/ui/MagneticButton";
 gsap.registerPlugin(ScrollTrigger);
 
 const STATEMENT_WORDS =
-  "Building intelligent AI systems and production web apps. Together we turn complex ideas into fast, structured products.".split(
+  "Hi, I'm Sajit Thakur — a BE Computer Engineering (AI & ML) student building practical AI products and modern web software.".split(
     " "
   );
 
@@ -102,9 +102,9 @@ export default function AboutSection() {
             ref={paraRef}
             className="text-base md:text-[1.05rem] text-[#1C1D20]/75 leading-relaxed"
           >
-            The combination of my focus on AI workflows, clean backend logic,
-            and modern TypeScript engineering helps me build software that feels
-            effortless from the first click.
+            As an aspiring AI Engineer and Software Developer, I enjoy combining
+            AI/ML workflows, clean backend logic, and TypeScript/Next.js
+            engineering to build software that solves real problems cleanly.
           </p>
 
           <div ref={ctaWrapRef} className="md:pt-4">

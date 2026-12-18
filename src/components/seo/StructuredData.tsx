@@ -17,9 +17,13 @@ export const PERSON_SCHEMA = {
   alternateName: [AUTHOR_FULL_NAME, "sazzitt"],
   url: SITE_URL,
   image: `${SITE_URL}/images/hero-portrait.jpg`,
-  jobTitle: "Computer Science Engineering Student & AI/ML Software Developer",
+  jobTitle: "BE Computer Engineering (AI & ML) Student & Aspiring AI/ML Software Developer",
   description:
-    "Sajit Thakur is a Computer Science Engineering Student and AI/ML and Software Development Enthusiast building AI systems, LLM pipelines, and Next.js web applications.",
+    "Sajit Thakur is a BE Computer Engineering (AI & ML) student at VIVA Institute of Technology and an aspiring AI Engineer and Software Developer building AI systems, LLM pipelines, and Next.js web applications.",
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "VIVA Institute of Technology",
+  },
   email: "mailto:thakursajit482@gmail.com",
   telephone: "+91-9372537903",
   address: {
@@ -51,7 +55,7 @@ export function HomeStructuredData() {
         alternateName: ["Sajit Thakur", "Sajit Developer", `${AUTHOR_FULL_NAME} Portfolio`],
         url: SITE_URL,
         description:
-          "Official portfolio of Sajit Thakur — Computer Science Engineering Student, AI/ML and Software Development Enthusiast showcasing BriefReady, SkillMate, and PaisaPlot.",
+          "Official portfolio of Sajit Thakur — BE Computer Engineering (AI & ML) student, aspiring AI Engineer and Software Developer showcasing BriefReady, SkillMate, and PaisaPlot.",
         publisher: { "@id": `${SITE_URL}/#person` },
         inLanguage: "en-US",
       },

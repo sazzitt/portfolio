@@ -53,7 +53,15 @@ export default function AboutSection() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       if (wordsRef.current) {
-        gsap.fromTo(
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: wordsRef.current,
+            start: "top 82%",
+            once: true,
+          },
+        });
+
+        tl.fromTo(
           wordsRef.current.querySelectorAll(".span-line-inner"),
           { yPercent: 110 },
           {
@@ -61,13 +69,36 @@ export default function AboutSection() {
             duration: 0.95,
             stagger: 0.018,
             ease: "power3.out",
-            scrollTrigger: {
-              trigger: wordsRef.current,
-              start: "top 82%",
-              once: true,
-            },
           }
         );
+
+        const serifInners = wordsRef.current.querySelectorAll(".serif-word-highlight");
+        if (serifInners.length) {
+          // 1. Hand-drawn editorial ink underline sweeps cleanly across wrapped lines
+          tl.fromTo(
+            serifInners,
+            { backgroundSize: "0% 1.5px" },
+            {
+              backgroundSize: "100% 1.5px",
+              duration: 0.75,
+              stagger: 0.08,
+              ease: "power3.out",
+            },
+            "-=0.45"
+          );
+
+          // 2. Subtle ambient color breathe & micro-lift between #455CE9 and #334BD3
+          gsap.to(serifInners, {
+            color: "#334BD3",
+            y: -1.5,
+            duration: 2.2,
+            stagger: { each: 0.16, yoyo: true, repeat: -1 },
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut",
+            delay: 0.9,
+          });
+        }
       }
 
       if (paraRef.current) {
@@ -145,13 +176,31 @@ export default function AboutSection() {
                 key={idx}
                 className={`span-line mr-[0.26em] ${
                   token.emphasis === "serif-accent"
-                    ? "font-serif italic font-normal text-[#455CE9] px-[0.05em] -mx-[0.05em]"
+                    ? "font-serif italic font-normal text-[#455CE9] px-[0.05em] -mx-[0.05em] pt-[3px] -mt-[3px]"
                     : token.emphasis === "name"
                       ? "font-medium text-[#1C1D20]"
                       : ""
                 }`}
               >
-                <span className="span-line-inner">{token.text}</span>
+                <span
+                  className={`span-line-inner ${
+                    token.emphasis === "serif-accent"
+                      ? "serif-word-highlight bg-no-repeat pb-[2px] transition-[letter-spacing] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:tracking-[0.01em]"
+                      : ""
+                  }`}
+                  style={
+                    token.emphasis === "serif-accent"
+                      ? {
+                          backgroundImage:
+                            "linear-gradient(currentColor, currentColor)",
+                          backgroundPosition: "0 92%",
+                          backgroundSize: "0% 1.5px",
+                        }
+                      : undefined
+                  }
+                >
+                  {token.text}
+                </span>
               </span>
             ))}
           </h2>

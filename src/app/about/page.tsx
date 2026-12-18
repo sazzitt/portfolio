@@ -3,9 +3,10 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDownRight, ArrowUpRight, Globe, Sparkles } from "lucide-react";
+import { ArrowDownRight, Globe, Sparkles } from "lucide-react";
 import { usePageTransition } from "@/components/layout/TransitionContext";
 import Magnetic from "@/components/ui/Magnetic";
+import ProfileOverviewSection from "@/components/sections/ProfileOverviewSection";
 import FooterSection from "@/components/layout/FooterSection";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -169,13 +170,7 @@ export default function AboutPage() {
             <span className="inline-block transition-transform duration-500 ease-out group-hover:rotate-[360deg]">
               ©
             </span>
-            <span className="relative inline-block overflow-hidden h-[1.35em] w-[10.5ch] text-left">
-              <span className="flex whitespace-nowrap transition-transform duration-500 ease-[cubic-bezier(0.7,0,0.3,1)] group-hover:-translate-x-[6.2ch]">
-                <span className="pr-[0.45ch]">Code by</span>
-                <span>Sajit</span>
-                <span className="pl-[1ch]">Thakur</span>
-              </span>
-            </span>
+            <span>Code by Sajit</span>
           </button>
         </Magnetic>
 
@@ -389,116 +384,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Education, Experience, Skills & Current Focus (Minimal Editorial Index) */}
-      <section
-        aria-labelledby="about-background-heading"
-        className="mx-auto max-w-6xl px-6 pb-24 md:px-14 md:pb-36"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <h2
-            id="about-background-heading"
-            className="text-[11px] uppercase tracking-[0.2em] text-[#1C1D20]/50 font-medium"
-          >
-            Education, Experience &amp; Skills
-          </h2>
-          <Magnetic strength={16} strengthText={8}>
-            <button
-              type="button"
-              onClick={() => navigateWithTransition("/certificates", "Certificates")}
-              className="nav-link-dot inline-flex items-center gap-1.5 text-sm text-[#1C1D20] hover:text-[#455CE9] transition-colors cursor-pointer w-fit"
-            >
-              <span>View verified certificates</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </button>
-          </Magnetic>
-        </div>
-
-        <div className="divide-y divide-[#1C1D20]/15 border-y border-[#1C1D20]/15">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10 py-8 md:py-10 items-start">
-            <div className="md:col-span-4 flex items-baseline gap-4">
-              <span className="text-xs text-[#1C1D20]/40 tabular-nums">01</span>
-              <span className="text-xs uppercase tracking-[0.16em] text-[#1C1D20]/55 font-medium">
-                Education
-              </span>
-            </div>
-            <div className="md:col-span-8">
-              <h3 className="text-xl md:text-2xl font-normal tracking-tight mb-2">
-                BE Computer Engineering (AI &amp; ML)
-              </h3>
-              <p className="text-sm md:text-base leading-relaxed text-[#1C1D20]/75 max-w-2xl">
-                VIVA Institute of Technology — studying core computer engineering,
-                algorithms, software systems, and artificial intelligence &amp;
-                machine learning foundations.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10 py-8 md:py-10 items-start">
-            <div className="md:col-span-4 flex items-baseline gap-4">
-              <span className="text-xs text-[#1C1D20]/40 tabular-nums">02</span>
-              <span className="text-xs uppercase tracking-[0.16em] text-[#1C1D20]/55 font-medium">
-                Experience &amp; Milestones
-              </span>
-            </div>
-            <div className="md:col-span-8 space-y-4">
-              <div>
-                <h3 className="text-xl md:text-2xl font-normal tracking-tight mb-1.5">
-                  Full Stack Web Development Intern · Internmo Pvt. Ltd.
-                </h3>
-                <p className="text-sm md:text-base leading-relaxed text-[#1C1D20]/75 max-w-2xl">
-                  Completed a 3-month internship (August 2026 – November 2026),
-                  working on real-time industry projects, core domain frameworks,
-                  and integrated software development workflows.
-                </p>
-              </div>
-              <p className="text-sm md:text-base leading-relaxed text-[#1C1D20]/70 max-w-2xl">
-                Led Team Skill Forger&apos;s at VighnoSpark 2.0 Hackathon
-                (building SkillMate), achieved 94.45/100 in Prompt Run 2026
-                (building PaisaPlot), and completed the 9-Days AI Software
-                Development Bootcamp at VighnoLearn.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10 py-8 md:py-10 items-start">
-            <div className="md:col-span-4 flex items-baseline gap-4">
-              <span className="text-xs text-[#1C1D20]/40 tabular-nums">03</span>
-              <span className="text-xs uppercase tracking-[0.16em] text-[#1C1D20]/55 font-medium">
-                Skills &amp; Technologies
-              </span>
-            </div>
-            <div className="md:col-span-8">
-              <h3 className="text-xl md:text-2xl font-normal tracking-tight mb-2">
-                AI Workflows &amp; Modern Web Engineering
-              </h3>
-              <p className="text-sm md:text-base leading-relaxed text-[#1C1D20]/75 max-w-2xl">
-                Python · TypeScript · JavaScript · Next.js (App Router) · React ·
-                Tailwind CSS · GSAP · LLM &amp; Prompt Pipelines · Financial
-                Simulation &amp; Full-Stack Deployment (Vercel).
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10 py-8 md:py-10 items-start">
-            <div className="md:col-span-4 flex items-baseline gap-4">
-              <span className="text-xs text-[#1C1D20]/40 tabular-nums">04</span>
-              <span className="text-xs uppercase tracking-[0.16em] text-[#1C1D20]/55 font-medium">
-                Current Focus
-              </span>
-            </div>
-            <div className="md:col-span-8">
-              <h3 className="text-xl md:text-2xl font-normal tracking-tight mb-2">
-                Intelligent Software Products &amp; ML Foundations
-              </h3>
-              <p className="text-sm md:text-base leading-relaxed text-[#1C1D20]/75 max-w-2xl">
-                Continuously learning machine learning concepts, building structured
-                LLM tools that solve real workflow bottlenecks, and refining
-                production full-stack engineering skills.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Sticky Stacked Background & Stack Cards (Synced with Homepage) */}
+      <ProfileOverviewSection variant="about" />
 
       {/* Curved Dark Footer */}
       <FooterSection />

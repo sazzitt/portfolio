@@ -196,13 +196,7 @@ export default function WorkPage() {
             <span className="inline-block transition-transform duration-500 ease-out group-hover:rotate-[360deg]">
               ©
             </span>
-            <span className="relative inline-block overflow-hidden h-[1.35em] w-[10.5ch] text-left">
-              <span className="flex whitespace-nowrap transition-transform duration-500 ease-[cubic-bezier(0.7,0,0.3,1)] group-hover:-translate-x-[6.2ch]">
-                <span className="pr-[0.45ch]">Code by</span>
-                <span>Sajit</span>
-                <span className="pl-[1ch]">Thakur</span>
-              </span>
-            </span>
+            <span>Code by Sajit</span>
           </button>
         </Magnetic>
 

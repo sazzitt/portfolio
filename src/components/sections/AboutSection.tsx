@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { usePageTransition } from "@/components/layout/TransitionContext";
 import MagneticButton from "@/components/ui/MagneticButton";
+import TechLogo, { type TechKey } from "@/components/ui/TechLogo";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -31,15 +32,15 @@ const INTRO_TOKENS: IntroToken[] = [
   { text: "India." },
 ];
 
-const VERIFIED_STACK = [
-  "Python",
-  "TypeScript",
-  "Next.js",
-  "React",
-  "Tailwind CSS",
-  "LLM Pipelines",
-  "GSAP",
-  "Vercel",
+const VERIFIED_STACK: { label: string; tech: TechKey }[] = [
+  { label: "Python", tech: "Python" },
+  { label: "TypeScript", tech: "TypeScript" },
+  { label: "Next.js", tech: "Next.js" },
+  { label: "React", tech: "React" },
+  { label: "Tailwind CSS", tech: "Tailwind" },
+  { label: "LLM Pipelines", tech: "LLM" },
+  { label: "GSAP", tech: "GSAP" },
+  { label: "Vercel", tech: "Vercel" },
 ];
 
 export default function AboutSection() {
@@ -216,10 +217,11 @@ export default function AboutSection() {
             <ul className="flex flex-wrap items-center gap-2.5">
               {VERIFIED_STACK.map((tech) => (
                 <li
-                  key={tech}
-                  className="rounded-full border border-[#1C1D20]/15 bg-white px-3.5 py-1 text-xs md:text-[13px] font-normal text-[#1C1D20]/80"
+                  key={tech.label}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#1C1D20]/15 bg-white px-3.5 py-1 text-xs md:text-[13px] font-normal text-[#1C1D20]/80 transition-all duration-300 ease-out hover:border-[#455CE9] hover:text-[#455CE9] hover:-translate-y-0.5 cursor-default"
                 >
-                  {tech}
+                  <TechLogo name={tech.tech} size={13} />
+                  <span>{tech.label}</span>
                 </li>
               ))}
             </ul>

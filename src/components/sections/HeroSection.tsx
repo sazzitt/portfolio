@@ -15,7 +15,8 @@ export default function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
   const portraitRef = useRef<HTMLImageElement>(null);
   const marqueeTrackRef = useRef<HTMLDivElement>(null);
-  const globeRef = useRef<SVGSVGElement>(null);
+  const meridian1Ref = useRef<SVGPathElement>(null);
+  const meridian2Ref = useRef<SVGPathElement>(null);
   const arrowRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
@@ -62,11 +63,19 @@ export default function HeroSection() {
         });
       }
 
-      // Bulletproof infinite marquee + globe using gsap.ticker (never freezes at 0 on reverse scroll)
+      // Bulletproof infinite marquee + 3D spherical globe using gsap.ticker
       let xPercent = 0;
-      let globeRot = 0;
+      let globePhase = 0; // 0..pi
       let direction = 1; // 1 = left on scroll down, -1 = right on scroll up
       const velocityState = { boost: 0 };
+
+      const formatMeridianPath = (phase: number) => {
+        const theta = phase - Math.PI / 2; // -pi/2 .. +pi/2
+        const rx = 14 * Math.abs(Math.sin(theta));
+        if (rx < 0.2) return "M 18 4 L 18 32";
+        const sweep = Math.sin(theta) >= 0 ? 1 : 0;
+        return `M 18 4 A ${rx.toFixed(2)} 14 0 0 ${sweep} 18 32`;
+      };
 
       const tick = (_time: number, deltaTime: number) => {
         const dt = Math.min(deltaTime / 16.667, 3); // normalized to 60fps
@@ -81,10 +90,14 @@ export default function HeroSection() {
           gsap.set(marqueeTrackRef.current, { xPercent });
         }
 
-        // Continuous globe rotation that also accelerates smoothly on scroll
-        globeRot = (globeRot + 0.6 * speedFactor * dt) % 360;
-        if (globeRef.current) {
-          gsap.set(globeRef.current, { rotation: globeRot });
+        // True 3D Y-axis meridian rotation from left to right (matches Dennis Snellenberg globe)
+        globePhase = (globePhase + 0.014 * speedFactor * dt) % Math.PI;
+        if (meridian1Ref.current) {
+          meridian1Ref.current.setAttribute("d", formatMeridianPath(globePhase));
+        }
+        if (meridian2Ref.current) {
+          const phase2 = (globePhase + Math.PI / 2) % Math.PI;
+          meridian2Ref.current.setAttribute("d", formatMeridianPath(phase2));
         }
       };
 
@@ -159,13 +172,7 @@ export default function HeroSection() {
             <span className="inline-block transition-transform duration-500 ease-out group-hover:rotate-[360deg]">
               ©
             </span>
-            <span className="relative inline-block overflow-hidden h-[1.35em] w-[10.5ch]">
-              <span className="flex whitespace-nowrap transition-transform duration-500 ease-[cubic-bezier(0.7,0,0.3,1)] group-hover:-translate-x-[6.2ch]">
-                <span className="pr-[0.45ch]">Code by</span>
-                <span>Sajit</span>
-                <span className="pl-[1ch]">Thakur</span>
-              </span>
-            </span>
+            <span>Code by Sajit</span>
           </a>
         </Magnetic>
 
@@ -224,18 +231,38 @@ export default function HeroSection() {
             India
           </span>
           <div className="flex h-14 w-14 md:h-[4.25rem] md:w-[4.25rem] items-center justify-center rounded-full bg-[#999D9E]">
-            {/* Custom wireframe globe matching Dennis Snellenberg */}
+            {/* Tilted 3D Wireframe Globe matching Dennis Snellenberg */}
             <svg
-              ref={globeRef}
               viewBox="0 0 36 36"
               fill="none"
-              className="h-7 w-7 md:h-8 md:w-8 text-white will-change-transform"
+              aria-hidden="true"
+              className="h-8 w-8 md:h-9 md:w-9 text-white rotate-[18deg]"
             >
               <circle cx="18" cy="18" r="14" stroke="currentColor" strokeWidth="1.35" />
-              <ellipse cx="18" cy="18" rx="6.5" ry="14" stroke="currentColor" strokeWidth="1.35" />
-              <line x1="4" y1="18" x2="32" y2="18" stroke="currentColor" strokeWidth="1.35" />
-              <path d="M6.5 11.5C10 13.2 13.8 14 18 14C22.2 14 26 13.2 29.5 11.5" stroke="currentColor" strokeWidth="1.2" />
-              <path d="M6.5 24.5C10 22.8 13.8 22 18 22C22.2 22 26 22.8 29.5 24.5" stroke="currentColor" strokeWidth="1.2" />
+              <line x1="18" y1="4" x2="18" y2="32" stroke="currentColor" strokeWidth="1.2" />
+              <line x1="4" y1="18" x2="32" y2="18" stroke="currentColor" strokeWidth="1.2" />
+              <path
+                d="M 5.9 11 C 10.2 13.4, 25.8 13.4, 30.1 11"
+                stroke="currentColor"
+                strokeWidth="1.2"
+              />
+              <path
+                d="M 5.9 25 C 10.2 22.6, 25.8 22.6, 30.1 25"
+                stroke="currentColor"
+                strokeWidth="1.2"
+              />
+              <path
+                ref={meridian1Ref}
+                d="M 18 4 A 9 14 0 0 0 18 32"
+                stroke="currentColor"
+                strokeWidth="1.25"
+              />
+              <path
+                ref={meridian2Ref}
+                d="M 18 4 A 9 14 0 0 1 18 32"
+                stroke="currentColor"
+                strokeWidth="1.25"
+              />
             </svg>
           </div>
         </div>

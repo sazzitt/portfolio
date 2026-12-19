@@ -15,10 +15,14 @@ export type TechKey =
 export default function TechLogo({
   name,
   size = 14,
+  theme = "light",
 }: {
   name: TechKey;
   size?: number;
+  theme?: "light" | "dark";
 }) {
+  const mono = theme === "dark" ? "#FFFFFF" : "#1C1D20";
+  const monoCut = theme === "dark" ? "#1C1D20" : "#FFFFFF";
   switch (name) {
     case "Python":
       return (
@@ -46,9 +50,9 @@ export default function TechLogo({
     case "Next.js":
       return (
         <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="10" fill="#1C1D20" />
+          <circle cx="12" cy="12" r="10" fill={mono} />
           <path
-            fill="#FFF"
+            fill={monoCut}
             d="M8.5 7.5h1.4v9H8.5zm6.5 0h1.4v5.7l-1.4-1.8zm-5.6 0 7.7 9.9-1.2.9-7.9-10.1z"
           />
         </svg>
@@ -100,14 +104,14 @@ export default function TechLogo({
     case "Vercel":
       return (
         <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#1C1D20" d="M12 4 21 20H3z" />
+          <path fill={mono} d="M12 4 21 20H3z" />
         </svg>
       );
     case "GitHub":
       return (
         <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
           <path
-            fill="#1C1D20"
+            fill={mono}
             fillRule="evenodd"
             clipRule="evenodd"
             d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.95c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"

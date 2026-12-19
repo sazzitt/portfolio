@@ -17,6 +17,71 @@ import TechLogo, { type TechKey } from "@/components/ui/TechLogo";
 
 gsap.registerPlugin(ScrollTrigger);
 
+function MagneticHeaderBox({
+  onClick,
+  children,
+}: {
+  onClick?: () => void;
+  children: React.ReactNode;
+}) {
+  const boxRef = useRef<HTMLButtonElement>(null);
+  const fillRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const box = boxRef.current;
+    const fill = fillRef.current;
+    if (!box || !fill) return;
+
+    const onEnter = () => {
+      gsap.killTweensOf(fill);
+      gsap.fromTo(
+        fill,
+        { y: "85%" },
+        { y: "0%", duration: 0.55, ease: "power2.inOut" }
+      );
+    };
+
+    const onLeave = () => {
+      gsap.killTweensOf(fill);
+      gsap.to(fill, {
+        y: "-85%",
+        duration: 0.55,
+        ease: "power2.inOut",
+      });
+    };
+
+    box.addEventListener("mouseenter", onEnter);
+    box.addEventListener("mouseleave", onLeave);
+    return () => {
+      box.removeEventListener("mouseenter", onEnter);
+      box.removeEventListener("mouseleave", onLeave);
+    };
+  }, []);
+
+  return (
+    <Magnetic strength={20} strengthText={10} className="w-full">
+      <button
+        ref={boxRef}
+        type="button"
+        onClick={onClick}
+        className="group/hdr btn-magnetic w-full rounded-none border border-white/15 bg-[#1C1D20] px-5 py-5 text-left text-white transition-colors duration-300 hover:border-[#455CE9] cursor-pointer"
+      >
+        <span
+          ref={fillRef}
+          className="btn-fill"
+          style={{ backgroundColor: "#455CE9", transform: "translateY(85%)" }}
+        />
+        <span
+          data-magnetic-text
+          className="btn-text flex w-full items-center justify-between gap-4"
+        >
+          {children}
+        </span>
+      </button>
+    </Magnetic>
+  );
+}
+
 function TrajectoryIcon({ kind }: { kind: "workflow" | "sparkles" | "layers" | "compass" }) {
   const cls = "h-4 w-4 text-[#455CE9]";
   switch (kind) {
@@ -392,39 +457,43 @@ export default function ProfileOverviewSection({
                     </div>
                   </div>
 
-                  {/* Right Column: Dark Hairline Table (Matches /work List Design on Black Card) */}
+                  {/* Right Column: Magnetic Sharp-Corner Header Box + Dark Hairline Table */}
                   <div className="lg:col-span-6">
-                    <div className="flex items-center justify-between gap-4 pb-5 border-b border-white/15">
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        {card.panelLogo ? (
-                          <div className="h-11 w-11 shrink-0 rounded-md bg-white p-1 flex items-center justify-center">
-                            <img
-                              src={card.panelLogo}
-                              alt={card.panelLogoAlt || card.panelTitle}
-                              loading="lazy"
-                              decoding="async"
-                              className="h-full w-full object-contain"
-                            />
-                          </div>
-                        ) : card.index === "04" ? (
-                          <div className="h-9 w-9 shrink-0 flex items-center justify-center text-[#455CE9]">
-                            <Compass className="h-5 w-5" />
-                          </div>
-                        ) : null}
+                    <div className="mb-1">
+                      <MagneticHeaderBox
+                        onClick={() => navigateWithTransition(cta.href, cta.pageTitle)}
+                      >
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          {card.panelLogo ? (
+                            <div className="h-11 w-11 shrink-0 rounded-md bg-white p-1 flex items-center justify-center">
+                              <img
+                                src={card.panelLogo}
+                                alt={card.panelLogoAlt || card.panelTitle}
+                                loading="lazy"
+                                decoding="async"
+                                className="h-full w-full object-contain"
+                              />
+                            </div>
+                          ) : card.index === "04" ? (
+                            <div className="h-9 w-9 shrink-0 flex items-center justify-center text-[#455CE9] transition-colors duration-300 group-hover/hdr:text-white">
+                              <Compass className="h-5 w-5" />
+                            </div>
+                          ) : null}
 
-                        <div className="min-w-0">
-                          <p className="text-[11px] uppercase tracking-[0.18em] text-white/50 font-medium">
-                            {card.panelEyebrow}
-                          </p>
-                          <p className="text-lg font-normal tracking-tight text-white mt-0.5 truncate">
-                            {card.panelTitle}
-                          </p>
+                          <div className="min-w-0">
+                            <p className="text-[11px] uppercase tracking-[0.18em] text-white/50 font-medium transition-colors duration-300 group-hover/hdr:text-white/85">
+                              {card.panelEyebrow}
+                            </p>
+                            <p className="text-lg font-normal tracking-tight text-white mt-0.5 truncate">
+                              {card.panelTitle}
+                            </p>
+                          </div>
                         </div>
-                      </div>
 
-                      <span className="text-xs text-white/45 tabular-nums shrink-0">
-                        {card.index}
-                      </span>
+                        <span className="text-xs text-white/45 tabular-nums shrink-0 transition-colors duration-300 group-hover/hdr:text-white/90">
+                          {card.index}
+                        </span>
+                      </MagneticHeaderBox>
                     </div>
 
                     <div className="divide-y divide-white/12 border-b border-white/12">

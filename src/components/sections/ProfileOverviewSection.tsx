@@ -17,7 +17,7 @@ import TechLogo, { type TechKey } from "@/components/ui/TechLogo";
 
 gsap.registerPlugin(ScrollTrigger);
 
-function MagneticHeaderBox({
+function MagneticPanelBox({
   onClick,
   children,
 }: {
@@ -36,7 +36,7 @@ function MagneticHeaderBox({
       gsap.killTweensOf(fill);
       gsap.fromTo(
         fill,
-        { y: "85%" },
+        { y: "80%" },
         { y: "0%", duration: 0.55, ease: "power2.inOut" }
       );
     };
@@ -44,7 +44,7 @@ function MagneticHeaderBox({
     const onLeave = () => {
       gsap.killTweensOf(fill);
       gsap.to(fill, {
-        y: "-85%",
+        y: "-80%",
         duration: 0.55,
         ease: "power2.inOut",
       });
@@ -59,22 +59,19 @@ function MagneticHeaderBox({
   }, []);
 
   return (
-    <Magnetic strength={20} strengthText={10} className="w-full">
+    <Magnetic strength={18} strengthText={6} className="w-full">
       <button
         ref={boxRef}
         type="button"
         onClick={onClick}
-        className="group/hdr btn-magnetic w-full rounded-none border border-white/15 bg-[#1C1D20] px-5 py-5 text-left text-white transition-colors duration-300 hover:border-[#455CE9] cursor-pointer"
+        className="group/panel btn-magnetic w-full rounded-2xl border border-white/15 bg-[#1C1D20] p-6 sm:p-7 text-left text-white transition-colors duration-300 hover:border-[#455CE9] cursor-pointer"
       >
         <span
           ref={fillRef}
           className="btn-fill"
-          style={{ backgroundColor: "#455CE9", transform: "translateY(85%)" }}
+          style={{ backgroundColor: "#455CE9", transform: "translateY(80%)" }}
         />
-        <span
-          data-magnetic-text
-          className="btn-text flex w-full items-center justify-between gap-4"
-        >
+        <span data-magnetic-text className="btn-text block w-full">
           {children}
         </span>
       </button>
@@ -83,7 +80,7 @@ function MagneticHeaderBox({
 }
 
 function TrajectoryIcon({ kind }: { kind: "workflow" | "sparkles" | "layers" | "compass" }) {
-  const cls = "h-4 w-4 text-[#455CE9]";
+  const cls = "h-4 w-4 text-[#455CE9] transition-colors duration-300 group-hover/panel:text-white";
   switch (kind) {
     case "workflow":
       return <Workflow className={cls} />;
@@ -457,12 +454,12 @@ export default function ProfileOverviewSection({
                     </div>
                   </div>
 
-                  {/* Right Column: Magnetic Sharp-Corner Header Box + Dark Hairline Table */}
+                  {/* Right Column: Whole Panel as Rounded Magnetic Liquid-Blue Box */}
                   <div className="lg:col-span-6">
-                    <div className="mb-1">
-                      <MagneticHeaderBox
-                        onClick={() => navigateWithTransition(cta.href, cta.pageTitle)}
-                      >
+                    <MagneticPanelBox
+                      onClick={() => navigateWithTransition(cta.href, cta.pageTitle)}
+                    >
+                      <div className="flex items-center justify-between gap-4 pb-5 border-b border-white/15 transition-colors duration-300 group-hover/panel:border-white/25">
                         <div className="flex items-center gap-3.5 min-w-0">
                           {card.panelLogo ? (
                             <div className="h-11 w-11 shrink-0 rounded-md bg-white p-1 flex items-center justify-center">
@@ -475,13 +472,13 @@ export default function ProfileOverviewSection({
                               />
                             </div>
                           ) : card.index === "04" ? (
-                            <div className="h-9 w-9 shrink-0 flex items-center justify-center text-[#455CE9] transition-colors duration-300 group-hover/hdr:text-white">
+                            <div className="h-9 w-9 shrink-0 flex items-center justify-center text-[#455CE9] transition-colors duration-300 group-hover/panel:text-white">
                               <Compass className="h-5 w-5" />
                             </div>
                           ) : null}
 
                           <div className="min-w-0">
-                            <p className="text-[11px] uppercase tracking-[0.18em] text-white/50 font-medium transition-colors duration-300 group-hover/hdr:text-white/85">
+                            <p className="text-[11px] uppercase tracking-[0.18em] text-white/50 font-medium transition-colors duration-300 group-hover/panel:text-white/85">
                               {card.panelEyebrow}
                             </p>
                             <p className="text-lg font-normal tracking-tight text-white mt-0.5 truncate">
@@ -490,61 +487,61 @@ export default function ProfileOverviewSection({
                           </div>
                         </div>
 
-                        <span className="text-xs text-white/45 tabular-nums shrink-0 transition-colors duration-300 group-hover/hdr:text-white/90">
+                        <span className="text-xs text-white/45 tabular-nums shrink-0 transition-colors duration-300 group-hover/panel:text-white/90">
                           {card.index}
                         </span>
-                      </MagneticHeaderBox>
-                    </div>
+                      </div>
 
-                    <div className="divide-y divide-white/12 border-b border-white/12">
-                      {card.panelItems.map((item) => (
-                        <div
-                          key={item.name}
-                          className="group/row flex items-center justify-between gap-4 py-4 transition-opacity duration-300 hover:opacity-65"
-                        >
-                          <div className="flex items-center gap-3.5 min-w-0">
-                            {item.companyLogo ? (
-                              <div
-                                className={`h-7 w-14 shrink-0 px-1.5 py-1 rounded-sm flex items-center justify-center ${
-                                  item.companyLogo.darkBg
-                                    ? "bg-[#141517] border border-white/10"
-                                    : "bg-white"
-                                }`}
-                              >
-                                <img
-                                  src={item.companyLogo.src}
-                                  alt={item.companyLogo.alt}
-                                  loading="lazy"
-                                  decoding="async"
-                                  className="max-h-full max-w-full object-contain"
-                                />
-                              </div>
-                            ) : item.techLogos ? (
-                              <div className="flex items-center gap-1.5 shrink-0">
-                                {item.techLogos.map((tk) => (
-                                  <TechLogo key={tk} name={tk} size={14} theme="dark" />
-                                ))}
-                              </div>
-                            ) : item.icon ? (
-                              <div className="h-6 w-6 shrink-0 flex items-center justify-center">
-                                <TrajectoryIcon kind={item.icon} />
-                              </div>
-                            ) : (
-                              <span className="text-xs text-white/45 tabular-nums w-6 shrink-0">
-                                {item.code}
+                      <div className="divide-y divide-white/12 transition-colors duration-300 group-hover/panel:divide-white/20">
+                        {card.panelItems.map((item) => (
+                          <div
+                            key={item.name}
+                            className="flex items-center justify-between gap-4 py-4 last:pb-0"
+                          >
+                            <div className="flex items-center gap-3.5 min-w-0">
+                              {item.companyLogo ? (
+                                <div
+                                  className={`h-7 w-14 shrink-0 px-1.5 py-1 rounded-sm flex items-center justify-center ${
+                                    item.companyLogo.darkBg
+                                      ? "bg-[#141517] border border-white/10"
+                                      : "bg-white"
+                                  }`}
+                                >
+                                  <img
+                                    src={item.companyLogo.src}
+                                    alt={item.companyLogo.alt}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="max-h-full max-w-full object-contain"
+                                  />
+                                </div>
+                              ) : item.techLogos ? (
+                                <div className="flex items-center gap-1.5 shrink-0 [&_svg.lucide]:transition-colors [&_svg.lucide]:duration-300 group-hover/panel:[&_svg.lucide]:text-white">
+                                  {item.techLogos.map((tk) => (
+                                    <TechLogo key={tk} name={tk} size={14} theme="dark" />
+                                  ))}
+                                </div>
+                              ) : item.icon ? (
+                                <div className="h-6 w-6 shrink-0 flex items-center justify-center">
+                                  <TrajectoryIcon kind={item.icon} />
+                                </div>
+                              ) : (
+                                <span className="text-xs text-white/45 tabular-nums w-6 shrink-0 transition-colors duration-300 group-hover/panel:text-white/85">
+                                  {item.code}
+                                </span>
+                              )}
+
+                              <span className="text-sm sm:text-base font-normal text-white truncate">
+                                {item.name}
                               </span>
-                            )}
-
-                            <span className="text-sm sm:text-base font-normal text-white truncate transition-transform duration-500 ease-[cubic-bezier(0.7,0,0.3,1)] group-hover/row:translate-x-1">
-                              {item.name}
+                            </div>
+                            <span className="text-xs sm:text-sm text-white/55 text-right shrink-0 transition-colors duration-300 group-hover/panel:text-white/85">
+                              {item.meta}
                             </span>
                           </div>
-                          <span className="text-xs sm:text-sm text-white/55 text-right shrink-0">
-                            {item.meta}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
+                        ))}
+                      </div>
+                    </MagneticPanelBox>
                   </div>
                 </div>
               </div>

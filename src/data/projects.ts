@@ -1,3 +1,15 @@
+export interface CaseStudyShowcase {
+  heroImage: string;
+  landingVideo: string;
+  reelVideo: string;
+  workspaceVideo: string;
+  subSections: {
+    label: string;
+    caption: string;
+    image: string;
+  }[];
+}
+
 export interface Project {
   id: string;
   slug: string;
@@ -13,6 +25,7 @@ export interface Project {
   challenge: string;
   solution: string;
   highlights: { title: string; detail: string; image: string }[];
+  showcase?: CaseStudyShowcase;
   liveUrl: string;
   githubUrl: string;
   image: string;
@@ -60,6 +73,34 @@ export const DEPLOYED_PROJECTS: Project[] = [
     liveUrl: "https://brief-ready-blush.vercel.app",
     githubUrl: "https://github.com/sazzitt/BriefReady",
     image: "/projects/briefready.png",
+    showcase: {
+      heroImage: "/projects/briefready/editorial-desk.jpg",
+      landingVideo: "/projects/briefready/landing-walkthrough.mp4",
+      reelVideo: "/projects/briefready/briefready-reel.mp4",
+      workspaceVideo: "/projects/briefready/workspace-walkthrough.mp4",
+      subSections: [
+        {
+          label: "ANALYZE",
+          caption: "PDF & prompt parsing",
+          image: "/projects/briefready/analyze-papers.jpg",
+        },
+        {
+          label: "STRUCTURE",
+          caption: "Cited project briefs",
+          image: "/projects/briefready/editorial-desk.jpg",
+        },
+        {
+          label: "ALIGN",
+          caption: "Clarification sign-off",
+          image: "/projects/briefready/align-table.jpg",
+        },
+        {
+          label: "SECURITY",
+          caption: "Isolated RLS workspace",
+          image: "/projects/briefready/security-arch.jpg",
+        },
+      ],
+    },
     modalBg: "#E3E6EC",
     bandBg: "#E6EAF2",
     cardBg: "#141824",

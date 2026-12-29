@@ -670,16 +670,16 @@ function CaseStudyContent() {
           </section>
 
           {/* 4. Full-Screen Edge-to-Edge Background Video Band */}
-          <section className="w-full overflow-hidden bg-[#0D0F12]">
+          <section className="relative h-screen w-full overflow-hidden bg-[#0D0F12]">
             <video
               src={showcase.reelVideo}
               autoPlay
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="auto"
               aria-label={`${project.title} cinematic background reel`}
-              className="block w-full aspect-[16/9] max-h-[88vh] object-cover"
+              className="block h-full w-full object-cover"
             />
           </section>
 

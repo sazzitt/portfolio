@@ -306,13 +306,13 @@ function CaseStudyContent() {
         </div>
       </section>
 
-      {/* Laptop Mockup Band with Live Deployed App Preview */}
+      {/* Realistic MacBook Pro Mockup Band with Live Deployed App Preview */}
       <section
-        className="px-6 py-20 md:px-14 md:py-32"
+        className="px-4 py-20 sm:px-8 md:px-14 md:py-32"
         style={{ backgroundColor: project.bandBg }}
       >
-        <div ref={laptopRef} className="mx-auto max-w-5xl">
-          <div className="mb-6 flex items-center justify-between text-xs uppercase tracking-[0.18em] text-[#1C1D20]/60">
+        <div ref={laptopRef} className="mx-auto max-w-6xl">
+          <div className="mx-auto mb-8 flex max-w-[82%] items-center justify-between text-xs uppercase tracking-[0.18em] text-[#1C1D20]/60">
             <span>Interactive Live Preview</span>
             <a
               href={project.liveUrl}
@@ -325,37 +325,99 @@ function CaseStudyContent() {
             </a>
           </div>
 
-          {/* MacBook Bezel */}
-          <div className="rounded-2xl bg-[#1C1D20] p-3 sm:p-4 shadow-2xl">
-            <div className="mb-2.5 flex items-center justify-between px-2">
-              <div className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-                <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-                <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+          {/* Photorealistic MacBook Pro Assembly (Matches Dennis Snellenberg proportions) */}
+          <div className="relative mx-auto w-full select-none">
+            {/* Screen Lid */}
+            <div className="relative mx-auto w-[84%] sm:w-[82%]">
+              {/* Outer Brushed Aluminum Shell Rim */}
+              <div
+                className="rounded-t-[1rem] sm:rounded-t-[1.6rem] md:rounded-t-[2rem] p-[2px] sm:p-[2.5px] pb-0 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.35)]"
+                style={{
+                  background:
+                    "linear-gradient(180deg, #9EA2AA 0%, #585B61 45%, #2A2C30 100%)",
+                }}
+              >
+                {/* Sleek Jet-Black Glass Bezel */}
+                <div className="relative rounded-t-[0.9rem] sm:rounded-t-[1.45rem] md:rounded-t-[1.85rem] bg-[#0A0B0D] px-[1.6%] pt-[1.8%] pb-[2.2%]">
+                  {/* Subtle Centered Camera / Sensor Notch */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 z-10 flex h-[11px] sm:h-[16px] md:h-[20px] w-[14%] items-center justify-center rounded-b-[4px] sm:rounded-b-[6px] bg-[#0A0B0D]"
+                  >
+                    <span className="h-[3px] w-[3px] sm:h-[4px] sm:w-[4px] rounded-full bg-[#242830] ring-1 ring-[#3D434F]/50" />
+                  </div>
+
+                  {/* Live Screen Viewport */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-[0.35rem] sm:rounded-t-[0.5rem] rounded-b-[2px] bg-[#0D0F12]">
+                    <iframe
+                      src={project.liveUrl}
+                      title={`${project.title} live preview`}
+                      className="h-full w-full border-0 bg-white"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
               </div>
-              <span className="text-[11px] text-white/50 truncate max-w-[260px]">
-                {project.liveUrl}
-              </span>
-              <span className="w-8" />
             </div>
 
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-white">
-              <iframe
-                src={project.liveUrl}
-                title={`${project.title} live preview`}
-                className="h-full w-full border-0"
-                loading="lazy"
+            {/* Wide Brushed Aluminum Base Chassis */}
+            <div className="relative z-10 -mt-[1px] w-full">
+              {/* Top Metallic Deck Edge */}
+              <div
+                className="relative h-[10px] sm:h-[16px] md:h-[20px] w-full rounded-t-[2px] rounded-b-[4px] sm:rounded-b-[6px]"
+                style={{
+                  background:
+                    "linear-gradient(90deg, #4B4E54 0%, #8E929A 3%, #C4C7CD 9%, #9EA2AA 22%, #C9CCD2 42%, #D4D7DC 50%, #C9CCD2 58%, #9EA2AA 78%, #C4C7CD 91%, #8E929A 97%, #4B4E54 100%)",
+                  boxShadow:
+                    "inset 0 1px 0 rgba(255,255,255,0.72), inset 0 -1px 0 rgba(0,0,0,0.28)",
+                }}
+              >
+                {/* Centered Thumb-Open Recessed Notch */}
+                <div
+                  aria-hidden="true"
+                  className="mx-auto h-[55%] w-[14%] rounded-b-[6px] sm:rounded-b-[10px]"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, #62666D 0%, #8D9199 60%, #A9ADB5 100%)",
+                    boxShadow:
+                      "inset 0 1px 2px rgba(0,0,0,0.4), inset 0 -1px 0 rgba(255,255,255,0.35)",
+                  }}
+                />
+              </div>
+
+              {/* Tapered Dark Underside Lip + Left/Right Rubber Feet */}
+              <div className="relative mx-auto w-[96.5%]">
+                <div
+                  className="h-[4px] sm:h-[6px] md:h-[8px] w-full rounded-b-[12px] sm:rounded-b-[18px]"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, #52555C 0%, #2B2D32 55%, #16171A 100%)",
+                  }}
+                />
+                {/* Rubber Feet */}
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-[2px] left-[6%] h-[2px] sm:h-[3px] w-[7%] rounded-b-full bg-[#1C1D20]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-[2px] right-[6%] h-[2px] sm:h-[3px] w-[7%] rounded-b-full bg-[#1C1D20]"
+                />
+              </div>
+
+              {/* Soft Grounding Studio Shadow */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none mx-auto -mt-1 h-4 sm:h-6 w-[92%] rounded-full bg-black/25 blur-xl"
               />
             </div>
           </div>
-          {/* MacBook Base Lip */}
-          <div className="mx-auto h-3 w-[88%] rounded-b-xl bg-[#C9CBCF] shadow-md" />
         </div>
       </section>
 
-      {/* Challenge & Solution + 3-Card Feature Showcase */}
-      <section className="mx-auto max-w-6xl px-6 py-20 md:px-14 md:py-28">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-20">
+      {/* Challenge & Solution */}
+      <section className="mx-auto max-w-6xl px-6 pt-20 pb-16 md:px-14 md:pt-28 md:pb-24">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-5">
             <p className="text-[11px] uppercase tracking-[0.18em] text-[#1C1D20]/45 mb-3">
               The Challenge
@@ -374,37 +436,30 @@ function CaseStudyContent() {
             </p>
           </div>
         </div>
+      </section>
 
-        {/* 3 Feature Cards (Mobile Frame Aesthetic) */}
-        <div
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 sm:p-10 md:p-12 rounded-sm"
-          style={{ backgroundColor: project.bandBg }}
-        >
-          {project.highlights.map((item, idx) => (
-            <div
-              key={item.title}
-              className="rounded-3xl border-[6px] border-[#1C1D20] bg-white p-6 shadow-xl flex flex-col justify-between min-h-[260px]"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[#1C1D20]/45">
-                  0{idx + 1}
-                </span>
-                <span
-                  className="h-2.5 w-2.5 rounded-full"
-                  style={{ backgroundColor: project.accent }}
+      {/* Full-Bleed 3 Mobile Screens Showcase (Dennis Snellenberg Style) */}
+      <section
+        className="w-full py-16 sm:py-20 md:py-28"
+        style={{ backgroundColor: project.bandBg }}
+      >
+        <div className="mx-auto max-w-6xl px-8 sm:px-10 md:px-14">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-8 md:gap-12 lg:gap-16 items-center">
+            {project.highlights.map((item) => (
+              <div
+                key={item.title}
+                className="mx-auto w-full max-w-[290px] sm:max-w-none overflow-hidden rounded-[6px] shadow-[0_22px_55px_-22px_rgba(0,0,0,0.28)] transition-transform duration-500 ease-out hover:-translate-y-1.5"
+              >
+                <img
+                  src={item.image}
+                  alt={`${project.title} — ${item.title} mobile view`}
+                  loading="lazy"
+                  decoding="async"
+                  className="block aspect-[390/844] w-full object-cover object-top"
                 />
               </div>
-
-              <div>
-                <h3 className="text-xl font-medium tracking-tight mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#1C1D20]/70">
-                  {item.detail}
-                </p>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
@@ -416,8 +471,8 @@ function CaseStudyContent() {
           style={{ height: "12vh" }}
         >
           <div
-            className="rounded-div bg-white"
-            style={{ bottom: "0%" }}
+            className="rounded-div"
+            style={{ bottom: "0%", backgroundColor: project.bandBg }}
           />
         </div>
 

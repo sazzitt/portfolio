@@ -12,7 +12,7 @@ export interface Project {
   description: string;
   challenge: string;
   solution: string;
-  highlights: { title: string; detail: string }[];
+  highlights: { title: string; detail: string; image: string }[];
   liveUrl: string;
   githubUrl: string;
   image: string;
@@ -44,14 +44,17 @@ export const DEPLOYED_PROJECTS: Project[] = [
       {
         title: "Requirement Classifier",
         detail: "Automatically splits messy client prompts into prioritized scope items and technical milestones.",
+        image: "/projects/briefready-1.png",
       },
       {
         title: "Deliverables Checklist",
         detail: "Generates structured milestone checklists ready for engineering handoff and estimation.",
+        image: "/projects/briefready-2.png",
       },
       {
         title: "Clarification Engine",
         detail: "Detects missing constraints and drafts targeted follow-up questions before kickoff.",
+        image: "/projects/briefready-3.png",
       },
     ],
     liveUrl: "https://brief-ready-blush.vercel.app",
@@ -83,14 +86,17 @@ export const DEPLOYED_PROJECTS: Project[] = [
       {
         title: "Nearby Peer Discovery",
         detail: "Filter and connect with verified students across colleges by skill, availability, and interest.",
+        image: "/projects/skillmate-1.png",
       },
       {
         title: "Skill Exchange Loops",
         detail: "Barter design, coding, or editing skills directly with structured collaboration requests.",
+        image: "/projects/skillmate-2.png",
       },
       {
         title: "Campus Service Hub",
         detail: "Showcase micro-services and portfolio work in a fast, mobile-first interface.",
+        image: "/projects/skillmate-3.png",
       },
     ],
     liveUrl: "https://skill-mate-seven.vercel.app",
@@ -122,14 +128,17 @@ export const DEPLOYED_PROJECTS: Project[] = [
       {
         title: "30-Day Cashflow Sim",
         detail: "Test daily spending scenarios on a ₹10,000 budget and watch end-of-month projections update live.",
+        image: "/projects/paisaplot-1.png",
       },
       {
         title: "Savings Goal Tracking",
         detail: "Visualize target milestones alongside discretionary spend trade-offs.",
+        image: "/projects/paisaplot-2.png",
       },
       {
         title: "Risk Forecasting",
         detail: "Highlights potential shortfall days early so users can adjust habits before running low.",
+        image: "/projects/paisaplot-3.png",
       },
     ],
     liveUrl: "https://paisa-plot.vercel.app",

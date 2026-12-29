@@ -64,7 +64,7 @@ function MagneticPanelBox({
         ref={boxRef}
         type="button"
         onClick={onClick}
-        className="group/panel btn-magnetic w-full rounded-2xl border border-white/15 bg-[#1C1D20] p-6 sm:p-7 text-left text-white transition-colors duration-300 hover:border-[#455CE9] cursor-pointer"
+        className="group/panel btn-magnetic w-full rounded-2xl border border-white/25 bg-[#141517]/30 backdrop-blur-md p-6 sm:p-7 text-left text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-colors duration-300 hover:border-[#455CE9] cursor-pointer"
       >
         <span
           ref={fillRef}
@@ -304,14 +304,14 @@ export default function ProfileOverviewSection({
           const inner = innerRefs.current[idx];
           if (!card || !nextCard || !inner) return;
 
-          gsap.to(inner, {
-            scale: 0.97,
+          gsap.to(card, {
+            scale: 0.96,
             opacity: 0,
             ease: "none",
             scrollTrigger: {
               trigger: nextCard,
-              start: "top 75%",
-              end: "top 22%",
+              start: "top 82%",
+              end: "top 26%",
               scrub: true,
             },
           });
@@ -368,7 +368,7 @@ export default function ProfileOverviewSection({
           </div>
         </div>
 
-        {/* Sticky Stacked Cards Deck (Flat Hairline Swiss-Editorial Style) */}
+        {/* Sticky Stacked Translucent Glass Cards */}
         <div className="space-y-6 md:space-y-10">
           {STACK_CARDS.map((card, idx) => {
             const cta =
@@ -386,165 +386,173 @@ export default function ProfileOverviewSection({
                   top: "4.5rem",
                   zIndex: idx + 1,
                 }}
-                className="group relative md:sticky bg-[#1C1D20] text-white border-t border-b border-white/15 px-6 py-10 sm:px-10 sm:py-12 md:px-12 md:py-14 transition-colors duration-300 hover:border-t-[#455CE9]"
+                className="group relative md:sticky origin-top rounded-3xl bg-[#1C1D20]/72 backdrop-blur-2xl backdrop-saturate-150 text-white border border-white/25 px-6 py-10 sm:px-10 sm:py-12 md:px-12 md:py-14 shadow-[0_24px_60px_-22px_rgba(20,21,23,0.42),inset_0_1px_1px_rgba(255,255,255,0.22),inset_0_-1px_0_rgba(255,255,255,0.06)] transition-colors duration-300 hover:border-[#455CE9]/55 will-change-transform"
               >
+                {/* Subtle Frosted Glass Specular Sheen */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-3xl overflow-hidden"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/[0.12] via-white/[0.02] to-transparent" />
+                </div>
+
                 <div
                   ref={(el) => {
                     innerRefs.current[idx] = el;
                   }}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start origin-top will-change-transform"
+                  className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start"
                 >
-                  {/* Left Column: Index, Title with Magnetic Hover Blue, Detail, Tags, Liquid MagneticButton */}
-                  <div className="lg:col-span-6 flex flex-col justify-between gap-7">
-                    <div>
-                      <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-white/50 font-medium mb-5">
-                        <span className="text-white font-medium tabular-nums transition-colors duration-300 group-hover:text-[#455CE9]">
-                          {card.index}
-                        </span>
-                        <span className="h-1 w-1 rounded-full bg-white/30" />
-                        <span>{card.year}</span>
-                        <span className="hidden sm:inline text-white/30">/</span>
-                        <span className="hidden sm:inline">{card.label}</span>
-                      </div>
-
-                      <h3 className="text-3xl sm:text-4xl md:text-[2.75rem] font-normal tracking-tight leading-[1.1] text-white mb-5">
-                        {card.titlePlain}
-                        <Magnetic strength={22} strengthText={12}>
-                          <span
-                            data-magnetic-text
-                            className="relative inline-block cursor-default transition-colors duration-300 hover:text-[#455CE9] after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#455CE9] after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.7,0,0.3,1)] hover:after:scale-x-100"
-                          >
-                            {card.titleAccent}
+                    {/* Left Column: Index, Title with Magnetic Hover Blue, Detail, Tags, Liquid MagneticButton */}
+                    <div className="lg:col-span-6 flex flex-col justify-between gap-7">
+                      <div>
+                        <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-white/75 font-medium mb-5">
+                          <span className="text-white font-medium tabular-nums transition-colors duration-300 group-hover:text-[#455CE9]">
+                            {card.index}
                           </span>
-                        </Magnetic>
-                      </h3>
-
-                      <p className="text-sm md:text-base leading-relaxed text-white/75 max-w-xl mb-6">
-                        {card.detail}
-                      </p>
-
-                      <div className="flex flex-wrap gap-2">
-                        {card.tags.map((tag) => (
-                          <span
-                            key={tag.label}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1 text-xs font-normal text-white/85"
-                          >
-                            {tag.tech ? (
-                              <TechLogo name={tag.tech} size={13} theme="dark" />
-                            ) : (
-                              <span className="h-1 w-1 rounded-full bg-white/45" />
-                            )}
-                            <span>{tag.label}</span>
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="pt-2">
-                      <MagneticButton
-                        onClick={() => navigateWithTransition(cta.href, cta.pageTitle)}
-                        strength={22}
-                        strengthText={10}
-                        fillColor="#455CE9"
-                        className="rounded-full border border-white/25 bg-transparent px-7 py-3.5 text-sm font-normal text-white transition-colors duration-300 hover:border-transparent hover:text-white"
-                      >
-                        <span>{cta.label}</span>
-                        <ArrowUpRight className="h-4 w-4" />
-                      </MagneticButton>
-                    </div>
-                  </div>
-
-                  {/* Right Column: Whole Panel as Rounded Magnetic Liquid-Blue Box */}
-                  <div className="lg:col-span-6">
-                    <MagneticPanelBox
-                      onClick={() => navigateWithTransition(cta.href, cta.pageTitle)}
-                    >
-                      <div className="flex items-center justify-between gap-4 pb-5 border-b border-white/15 transition-colors duration-300 group-hover/panel:border-white/25">
-                        <div className="flex items-center gap-3.5 min-w-0">
-                          {card.panelLogo ? (
-                            <div className="h-11 w-11 shrink-0 rounded-md bg-white p-1 flex items-center justify-center">
-                              <img
-                                src={card.panelLogo}
-                                alt={card.panelLogoAlt || card.panelTitle}
-                                loading="lazy"
-                                decoding="async"
-                                className="h-full w-full object-contain"
-                              />
-                            </div>
-                          ) : card.index === "04" ? (
-                            <div className="h-9 w-9 shrink-0 flex items-center justify-center text-[#455CE9] transition-colors duration-300 group-hover/panel:text-white">
-                              <Compass className="h-5 w-5" />
-                            </div>
-                          ) : null}
-
-                          <div className="min-w-0">
-                            <p className="text-[11px] uppercase tracking-[0.18em] text-white/50 font-medium transition-colors duration-300 group-hover/panel:text-white/85">
-                              {card.panelEyebrow}
-                            </p>
-                            <p className="text-lg font-normal tracking-tight text-white mt-0.5 truncate">
-                              {card.panelTitle}
-                            </p>
-                          </div>
+                          <span className="h-1 w-1 rounded-full bg-white/50" />
+                          <span>{card.year}</span>
+                          <span className="hidden sm:inline text-white/50">/</span>
+                          <span className="hidden sm:inline">{card.label}</span>
                         </div>
 
-                        <span className="text-xs text-white/45 tabular-nums shrink-0 transition-colors duration-300 group-hover/panel:text-white/90">
-                          {card.index}
-                        </span>
+                        <h3 className="text-3xl sm:text-4xl md:text-[2.75rem] font-normal tracking-tight leading-[1.1] text-white mb-5">
+                          {card.titlePlain}
+                          <Magnetic strength={22} strengthText={12}>
+                            <span
+                              data-magnetic-text
+                              className="relative inline-block cursor-default transition-colors duration-300 hover:text-[#455CE9] after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#455CE9] after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.7,0,0.3,1)] hover:after:scale-x-100"
+                            >
+                              {card.titleAccent}
+                            </span>
+                          </Magnetic>
+                        </h3>
+
+                        <p className="text-sm md:text-base leading-relaxed text-white/85 max-w-xl mb-6">
+                          {card.detail}
+                        </p>
+
+                        <div className="flex flex-wrap gap-2">
+                          {card.tags.map((tag) => (
+                            <span
+                              key={tag.label}
+                              className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/[0.1] backdrop-blur-sm px-3.5 py-1 text-xs font-normal text-white"
+                            >
+                              {tag.tech ? (
+                                <TechLogo name={tag.tech} size={13} theme="dark" />
+                              ) : (
+                                <span className="h-1 w-1 rounded-full bg-white/60" />
+                              )}
+                              <span>{tag.label}</span>
+                            </span>
+                          ))}
+                        </div>
                       </div>
 
-                      <div className="divide-y divide-white/12 transition-colors duration-300 group-hover/panel:divide-white/20">
-                        {card.panelItems.map((item) => (
-                          <div
-                            key={item.name}
-                            className="flex items-center justify-between gap-4 py-4 last:pb-0"
-                          >
-                            <div className="flex items-center gap-3.5 min-w-0">
-                              {item.companyLogo ? (
-                                <div
-                                  className={`h-7 w-14 shrink-0 px-1.5 py-1 rounded-sm flex items-center justify-center ${
-                                    item.companyLogo.darkBg
-                                      ? "bg-[#141517] border border-white/10"
-                                      : "bg-white"
-                                  }`}
-                                >
-                                  <img
-                                    src={item.companyLogo.src}
-                                    alt={item.companyLogo.alt}
-                                    loading="lazy"
-                                    decoding="async"
-                                    className="max-h-full max-w-full object-contain"
-                                  />
-                                </div>
-                              ) : item.techLogos ? (
-                                <div className="flex items-center gap-1.5 shrink-0 [&_svg.lucide]:transition-colors [&_svg.lucide]:duration-300 group-hover/panel:[&_svg.lucide]:text-white">
-                                  {item.techLogos.map((tk) => (
-                                    <TechLogo key={tk} name={tk} size={14} theme="dark" />
-                                  ))}
-                                </div>
-                              ) : item.icon ? (
-                                <div className="h-6 w-6 shrink-0 flex items-center justify-center">
-                                  <TrajectoryIcon kind={item.icon} />
-                                </div>
-                              ) : (
-                                <span className="text-xs text-white/45 tabular-nums w-6 shrink-0 transition-colors duration-300 group-hover/panel:text-white/85">
-                                  {item.code}
-                                </span>
-                              )}
+                      <div className="pt-2">
+                        <MagneticButton
+                          onClick={() => navigateWithTransition(cta.href, cta.pageTitle)}
+                          strength={22}
+                          strengthText={10}
+                          fillColor="#455CE9"
+                          className="rounded-full border border-white/30 bg-white/[0.1] backdrop-blur-sm px-7 py-3.5 text-sm font-normal text-white transition-colors duration-300 hover:border-transparent hover:text-white"
+                        >
+                          <span>{cta.label}</span>
+                          <ArrowUpRight className="h-4 w-4" />
+                        </MagneticButton>
+                      </div>
+                    </div>
 
-                              <span className="text-sm sm:text-base font-normal text-white truncate">
-                                {item.name}
+                    {/* Right Column: Whole Panel as Translucent Glass Magnetic Blue Box */}
+                    <div className="lg:col-span-6">
+                      <MagneticPanelBox
+                        onClick={() => navigateWithTransition(cta.href, cta.pageTitle)}
+                      >
+                        <div className="flex items-center justify-between gap-4 pb-5 border-b border-white/20 transition-colors duration-300 group-hover/panel:border-white/30">
+                          <div className="flex items-center gap-3.5 min-w-0">
+                            {card.panelLogo ? (
+                              <div className="h-11 w-11 shrink-0 rounded-md bg-white/95 p-1 flex items-center justify-center">
+                                <img
+                                  src={card.panelLogo}
+                                  alt={card.panelLogoAlt || card.panelTitle}
+                                  loading="lazy"
+                                  decoding="async"
+                                  className="h-full w-full object-contain"
+                                />
+                              </div>
+                            ) : card.index === "04" ? (
+                              <div className="h-9 w-9 shrink-0 flex items-center justify-center text-[#455CE9] transition-colors duration-300 group-hover/panel:text-white">
+                                <Compass className="h-5 w-5" />
+                              </div>
+                            ) : null}
+
+                            <div className="min-w-0">
+                              <p className="text-[11px] uppercase tracking-[0.18em] text-white/75 font-medium transition-colors duration-300 group-hover/panel:text-white/90">
+                                {card.panelEyebrow}
+                              </p>
+                              <p className="text-lg font-normal tracking-tight text-white mt-0.5 truncate">
+                                {card.panelTitle}
+                              </p>
+                            </div>
+                          </div>
+
+                          <span className="text-xs text-white/70 tabular-nums shrink-0 transition-colors duration-300 group-hover/panel:text-white/95">
+                            {card.index}
+                          </span>
+                        </div>
+
+                        <div className="divide-y divide-white/15 transition-colors duration-300 group-hover/panel:divide-white/25">
+                          {card.panelItems.map((item) => (
+                            <div
+                              key={item.name}
+                              className="flex items-center justify-between gap-4 py-4 last:pb-0"
+                            >
+                              <div className="flex items-center gap-3.5 min-w-0">
+                                {item.companyLogo ? (
+                                  <div
+                                    className={`h-7 w-14 shrink-0 px-1.5 py-1 rounded-sm flex items-center justify-center ${
+                                      item.companyLogo.darkBg
+                                        ? "bg-[#141517]"
+                                        : "bg-white/95"
+                                    }`}
+                                  >
+                                    <img
+                                      src={item.companyLogo.src}
+                                      alt={item.companyLogo.alt}
+                                      loading="lazy"
+                                      decoding="async"
+                                      className="max-h-full max-w-full object-contain"
+                                    />
+                                  </div>
+                                ) : item.techLogos ? (
+                                  <div className="flex items-center gap-1.5 shrink-0 [&_svg.lucide]:transition-colors [&_svg.lucide]:duration-300 group-hover/panel:[&_svg.lucide]:text-white">
+                                    {item.techLogos.map((tk) => (
+                                      <TechLogo key={tk} name={tk} size={14} theme="dark" />
+                                    ))}
+                                  </div>
+                                ) : item.icon ? (
+                                  <div className="h-6 w-6 shrink-0 flex items-center justify-center">
+                                    <TrajectoryIcon kind={item.icon} />
+                                  </div>
+                                ) : (
+                                  <span className="text-xs text-white/60 tabular-nums w-6 shrink-0 transition-colors duration-300 group-hover/panel:text-white/90">
+                                    {item.code}
+                                  </span>
+                                )}
+
+                                <span className="text-sm sm:text-base font-normal text-white truncate">
+                                  {item.name}
+                                </span>
+                              </div>
+                              <span className="text-xs sm:text-sm text-white/75 text-right shrink-0 transition-colors duration-300 group-hover/panel:text-white/95">
+                                {item.meta}
                               </span>
                             </div>
-                            <span className="text-xs sm:text-sm text-white/55 text-right shrink-0 transition-colors duration-300 group-hover/panel:text-white/85">
-                              {item.meta}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </MagneticPanelBox>
+                          ))}
+                        </div>
+                      </MagneticPanelBox>
+                    </div>
                   </div>
                 </div>
-              </div>
             );
           })}
         </div>

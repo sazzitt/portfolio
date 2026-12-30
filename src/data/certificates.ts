@@ -9,12 +9,28 @@ export interface Certificate {
   category: CertificateCategory;
   categoryLabel: string;
   credentialId?: string;
+  verifyUrl?: string;
   description: string;
   image: string;
   bgTint: string;
 }
 
 export const CERTIFICATES: Certificate[] = [
+  {
+    id: "codeastra-india-2026",
+    title: "CodeAstra India 2026 — National Finalist",
+    shortTitle: "CodeAstra India 2026",
+    issuer: "WeCode Coders · Inkloom",
+    date: "Dec 2026",
+    category: "hackathon",
+    categoryLabel: "Hackathon",
+    credentialId: "CAS-ZC2ZCZ",
+    verifyUrl: "https://wecodecoders.in/verify/CAS-ZC2ZCZ",
+    description:
+      "Recognised as a National Finalist at CodeAstra India 2026 (3–14 December 2026), organised by WeCode Coders with title sponsor Inkloom. Led Team AURØNIX as Team Leader to achieve 43rd Rank among the Top 50 ranks, selected from 1,231 total teams.",
+    image: "/certificates/codeastra-india-2026.png",
+    bgTint: "#ECE8DF",
+  },
   {
     id: "internmo-fullstack",
     title: "Full Stack Web Development Internship",

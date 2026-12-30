@@ -587,12 +587,23 @@ export default function CertificatesPage() {
                 {selectedCert.description}
               </p>
 
-              <div className="shrink-0 text-left sm:text-right text-xs text-[#1C1D20]/55 space-y-1">
+              <div className="shrink-0 text-left sm:text-right text-xs text-[#1C1D20]/55 space-y-1.5">
                 <p className="uppercase tracking-[0.15em] font-medium text-[#1C1D20]">
                   {selectedCert.date}
                 </p>
                 {selectedCert.credentialId && (
                   <p>Credential ID: {selectedCert.credentialId}</p>
+                )}
+                {selectedCert.verifyUrl && (
+                  <a
+                    href={selectedCert.verifyUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 pt-1 font-medium text-[#455CE9] hover:text-[#334BD3] transition-colors"
+                  >
+                    <span>Verify Credential</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
                 )}
               </div>
             </div>

@@ -705,7 +705,7 @@ function CaseStudyContent() {
               <MacBookFrame
                 title={`${project.title} workspace sub-sections walkthrough`}
                 videoSrc={showcase.workspaceVideo}
-                poster="/projects/briefready-1.png"
+                poster={project.highlights[0]?.image ?? project.image}
               />
             </div>
           </section>

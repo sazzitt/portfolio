@@ -143,6 +143,34 @@ export const DEPLOYED_PROJECTS: Project[] = [
     liveUrl: "https://skill-mate-seven.vercel.app",
     githubUrl: "https://github.com/sazzitt/SkillMate",
     image: "/projects/skillmate.png",
+    showcase: {
+      heroImage: "/projects/skillmate/mumbai-dusk-poster.jpg",
+      landingVideo: "/projects/skillmate/landing-walkthrough.mp4",
+      reelVideo: "/projects/skillmate/mumbai-dusk-reel.mp4",
+      workspaceVideo: "/projects/skillmate/sections-walkthrough.mp4",
+      subSections: [
+        {
+          label: "ABOUT",
+          caption: "Cross-campus collaboration",
+          image: "/projects/skillmate/students-cafe-wide.jpg",
+        },
+        {
+          label: "MODES",
+          caption: "Paid tasks, swaps & study",
+          image: "/projects/skillmate/pair-coding.jpg",
+        },
+        {
+          label: "MUMBAI",
+          caption: "20 MMR localities · privacy-first",
+          image: "/projects/skillmate/mumbai-twilight.jpg",
+        },
+        {
+          label: "DISCOVER",
+          caption: "AI-powered peer matching",
+          image: "/projects/skillmate/campus-library-1.jpg",
+        },
+      ],
+    },
     modalBg: "#E0D9D1",
     bandBg: "#EAE7E1",
     cardBg: "#1C1D20",
